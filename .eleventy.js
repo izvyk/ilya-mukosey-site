@@ -1,11 +1,31 @@
-const eleventySass = require('eleventy-sass');
 // const htmlmin = require('html-minifier');
 // const posthtml = require('posthtml');
 // const uglify = require('posthtml-minify-classnames');
 const { minify } = require("terser");
+const sass = require("sass");
+const path = require("node:path");
 
 module.exports = function (eleventyConfig) {
-  eleventyConfig.addPlugin(eleventySass);
+  eleventyConfig.addTemplateFormats("scss");
+
+  eleventyConfig.addExtension("scss", {
+    outputFileExtension: "css",
+
+    compile: async function (inputContent, inputPath) {
+      let parsed = path.parse(inputPath);
+      if (parsed.name.startsWith("_")) {
+        return;
+      }
+
+      let result = sass.compileString(inputContent, {
+        loadPaths: [parsed.dir || ".", this.config.dir.includes],
+      });
+
+      return async (data) => {
+        return result.css;
+      };
+    },
+  });
 
   // eleventyConfig.addTransform('htmlmin', async function(content, outputPath) {
   //   if (outputPath.endsWith('.html')) {
