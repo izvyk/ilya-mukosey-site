@@ -1,6 +1,6 @@
 ---
 # Values computed here are escaped once more where they are printed, so they are marked safe.
-pagination: { data: collections.projectPages, size: 1, alias: entry }
+pagination: { data: collections.projectPages, size: 1, alias: entry, addAllPagesToCollections: true }
 permalink: "{{ entry.url }}"
 bodyClass: project-page
 current: projects
@@ -14,16 +14,15 @@ eleventyComputed:
 {% extends "base.njk" %}
 {%- set project = entry.project %}
 {%- set d = project.data %}
-{%- set p = '' if lang == 'ru' else '/en' %}
 {%- set footerCategories = d.categories %}
 {%- set ogProject = project %}
 {%- set g = d | slidesOf %}
 {%- set crumbs = [
-  { title: 'nav.projects' | t(lang), url: p + '/projects/' },
+  { title: 'nav.projects' | t(lang), url: '/projects/' | localUrl(lang) },
   { title: d.title | l(lang) }
 ] %}
 {% block main %}
-<div class="project" data-start="{{ g.start }}" data-total="{{ g.total }}">
+<div class="project" data-start="{{ g.start }}">
   {%- if g.slides.length %}
   <nav class="project-sections" aria-label="{{ 'project.sections' | t(lang) }}">
     {%- for section in d.sections %}
@@ -36,7 +35,7 @@ eleventyComputed:
   <div class="viewer">
     {%- for slide in g.slides %}
     {%- set caption = slide.item.caption | l(lang) %}
-    <figure class="slide{% if slide.item.embed %} slide-embed{% endif %}" id="{{ slide.id }}" data-section="{{ slide.section }}" data-position="{{ slide.position }}"{% if caption %} data-caption="{{ caption }}"{% endif %}>
+    <figure class="slide{% if slide.item.embed %} slide-embed{% endif %}" id="{{ slide.id }}" data-section="{{ slide.section }}"{% if caption %} data-caption="{{ caption }}"{% endif %}>
       {%- if slide.item.image %}
         {% projectImage project, slide.item.image, caption or (d.title | l(lang)), 'slide', slide.id != g.start %}
       {%- else %}
@@ -50,7 +49,7 @@ eleventyComputed:
     </figure>
     {%- endfor %}
 
-    <article class="info" id="info" data-section="info" data-position="{{ g.info.position }}">
+    <article class="info" id="info" data-section="info">
       {%- if d.facts.length %}
       <dl class="facts">
         {%- for fact in d.facts %}
@@ -80,7 +79,7 @@ eleventyComputed:
       <section>
         <h2 class="decor">{{ 'project.awards' | t(lang) }}</h2>
         <ul class="link-list">
-          {%- for award in projectAwards %}<li><a href="{{ award.url if award.url else (p + '/awards/#' + award.id) }}"{% if award.url %} target="_blank" rel="noopener"{% endif %}>{{ award.competition | l(lang) }}, {{ award.award | l(lang) }} ({{ award.year }})</a></li>{% endfor %}
+          {%- for award in projectAwards %}<li><a href="{{ award.url if award.url else (('/awards/#' + award.id) | localUrl(lang)) }}"{% if award.url %} target="_blank" rel="noopener"{% endif %}>{{ award.competition | l(lang) }}, {{ award.award | l(lang) }} ({{ award.year }})</a></li>{% endfor %}
         </ul>
       </section>
       {%- endif %}
@@ -100,7 +99,7 @@ eleventyComputed:
         <h2 class="decor">{{ 'project.related' | t(lang) }}</h2>
         <ul class="cards cards-inline" role="list">
           {%- for other in collections.projects %}{% if other.fileSlug in d.related %}
-          <li class="card"><a href="{{ other.fileSlug | projectUrl(lang) }}">{% if other.data.cover %}{% projectImage other, other.data.cover, '', 'cover' %}{% endif %}<span class="card-title">{{ other.data.title | l(lang) }}</span></a></li>
+          <li class="card"><a href="{{ other.fileSlug | projectUrl(lang) }}">{% projectImage other, other.data.cover, '', 'cover' %}<span class="card-title">{{ other.data.title | l(lang) }}</span></a></li>
           {%- endif %}{% endfor %}
         </ul>
       </section>

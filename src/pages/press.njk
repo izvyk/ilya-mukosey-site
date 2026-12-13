@@ -1,11 +1,10 @@
 ---
-pagination: { data: site.langs, size: 1, alias: lang }
-permalink: "{{ '/press/' if lang == 'ru' else '/en/press/' }}"
-bodyClass: press-page
+pagination: { data: site.langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ '/press/' | localUrl(lang) }}"
 current: press
 eleventyComputed:
   title: "mukosey: {{ 'nav.press' | t(lang) }}"
-  altUrl: "{{ '/en/press/' if lang == 'ru' else '/press/' }}"
+  altUrl: "{{ '/press/' | localUrl(lang | otherLang) }}"
 ---
 {% extends "base.njk" %}
 {%- set crumbs = [{ title: 'nav.press' | t(lang) }] %}

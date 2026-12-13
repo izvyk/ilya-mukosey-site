@@ -1,11 +1,11 @@
 ---
 # Bilingual home page; /en/ repeats it so English visitors land on a page of their language.
-pagination: { data: site.langs, size: 1, alias: lang }
-permalink: "{{ '/' if lang == 'ru' else '/en/' }}"
+pagination: { data: site.langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ '/' | localUrl(lang) }}"
 bodyClass: home
 eleventyComputed:
   title: "{{ 'home.title' | t(lang) }}"
-  altUrl: "{{ '/en/' if lang == 'ru' else '/' }}"
+  altUrl: "{{ '/' | localUrl(lang | otherLang) }}"
 ---
 {% extends "base.njk" %}
 {% block verification %}

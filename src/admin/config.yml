@@ -70,22 +70,17 @@ collections:
         value_type: int
         min: 1990
         max: 2100
+      # The choices come from src/_data/categories.yaml ("Категории" in the data collection).
       - name: categories
         label: Категории / Categories
-        widget: select
+        widget: relation
+        collection: data
+        file: categories
+        value_field: 'categories.*.id'
+        search_fields: ['categories.*.title.ru', 'categories.*.title.en']
+        display_fields: ['{{categories.*.title.ru}} / {{categories.*.title.en}}']
         multiple: true
         min: 1
-        options:
-          - { label: Здания / Buildings, value: buildings }
-          - { label: Территории / Territories, value: territories }
-          - { label: Транспорт / Transport, value: transport }
-          - { label: Интерьеры / Interiors, value: interiors }
-          - { label: Жилые интерьеры / Residential Interiors, value: residential-interiors }
-          - { label: Малые формы / Small Objects, value: small-objects }
-          - { label: 'Выставки, фестивали / Exhibitions & Festivals', value: exhibitions }
-          - { label: Идеи / Concepts, value: concepts }
-          - { label: Медиа / Media, value: media }
-          - { label: Образование и культура / Education & Culture, value: education-culture }
       - name: cover
         label: Иконка / Icon
         widget: image
@@ -210,7 +205,7 @@ collections:
         hint: Для переадресации со старых адресов /data/<имя>.html. Не менять. / Keeps old links working; do not change.
 
   - name: data
-    label: Награды, пресса, био / Awards, press, bio
+    label: Награды, пресса, био, категории / Awards, press, bio, categories
     editor:
       preview: false
     files:
@@ -304,6 +299,30 @@ collections:
             label: English
             widget: object
             fields: *bio_fields
+
+      - name: categories
+        label: Категории / Categories
+        file: src/_data/categories.yaml
+        fields:
+          - name: categories
+            label: Категории / Categories
+            label_singular: Категория / Category
+            widget: list
+            root: true
+            # Old links address categories by position (port.html?type=N) and projects store the
+            # ids, so categories are only added, at the end, and never reordered or removed here.
+            allow_reorder: false
+            allow_remove: false
+            summary: '{{fields.title.ru}} / {{fields.title.en}}'
+            hint: Новые добавляются в конец; порядок и имена существующих не менять (на них ссылаются проекты и старые адреса). / Add new ones at the end; do not change existing ones.
+            fields:
+              - { name: id, label: Имя в адресе / Address name, widget: string, pattern: ['^[a-z0-9-]+$', 'Латиница, цифры, дефис / Latin letters, digits, hyphens'], hint: 'Адрес страницы: /projects/<имя>/. / Page address.' }
+              - name: title
+                label: Название / Title
+                widget: object
+                fields:
+                  - { name: ru, label: Русский, widget: string }
+                  - { name: en, label: English, widget: string }
 
       - name: site
         label: Контакты / Contacts

@@ -1,8 +1,7 @@
 ---
 # /projects/ and one page per category, in each language.
-pagination: { data: collections.listPages, size: 1, alias: entry }
+pagination: { data: collections.listPages, size: 1, alias: entry, addAllPagesToCollections: true }
 permalink: "{{ entry.url }}"
-bodyClass: list-page
 current: projects
 footerCategories: all
 eleventyComputed:
@@ -12,23 +11,21 @@ eleventyComputed:
   title: "mukosey: {{ 'nav.projects' | t(entry.lang) }}{% if entry.category %} / {{ entry.category.title[entry.lang] | safe }}{% endif %}"
 ---
 {% extends "base.njk" %}
-{%- set p = '' if lang == 'ru' else '/en' %}
 {%- set crumbs = [
-  { title: 'nav.projects' | t(lang), url: p + '/projects/' if entry.category else null },
+  { title: 'nav.projects' | t(lang), url: ('/projects/' | localUrl(lang)) if entry.category else null },
   { title: entry.category.title[lang] if entry.category else ('nav.all' | t(lang)) }
 ] %}
 {% block head %}
 <style>
-  {#- Hovering a project lights up its categories in the bar; hovering a category rings its projects. -#}
-  {%- for category in categories %}
-  body:has(.card.cat-{{ category.id }}:is(:hover,:focus-within)) .category-bar .cat-{{ category.id }},
-  {%- endfor %}
-  .category-bar .is-current { color: var(--accent); top: -3px; }
-  .category-bar .is-current { font-weight: bold; }
-  {%- for category in categories %}
-  body:has(.category-bar .cat-{{ category.id }}:is(:hover,:focus-visible)) .card.cat-{{ category.id }} .cover,
-  {%- endfor %}
-  .card:is(:hover,:focus-within) .cover { border-radius: 50%; box-shadow: 0 0 0 1px var(--accent); }
+  {#- Hovering a project lights up its categories in the bar, as hovering a category does
+      (.category-bar a in site.scss); hovering a category rings its projects, as hovering a
+      project does (.card .cover). The rest of these styles is in site.scss. -#}
+  {%- for category in collections.usedCategories %}
+  body:has(.card.cat-{{ category.id }}:is(:hover,:focus-within)) .category-bar .cat-{{ category.id }}{{ ',' if not loop.last }}
+  {%- endfor %} { color: var(--accent); top: -3px; }
+  {%- for category in collections.usedCategories %}
+  body:has(.category-bar .cat-{{ category.id }}:is(:hover,:focus-visible)) .card.cat-{{ category.id }} .cover{{ ',' if not loop.last }}
+  {%- endfor %} { border-radius: 50%; box-shadow: 0 0 0 1px var(--accent); }
 </style>
 {% endblock %}
 {% block main %}
@@ -38,7 +35,7 @@ eleventyComputed:
   {%- for project in shown %}
   <li class="card{% for c in project.data.categories %} cat-{{ c }}{% endfor %}">
     <a href="{{ project.fileSlug | projectUrl(lang) }}">
-      {%- if project.data.cover %}{% projectImage project, project.data.cover, '', 'cover', loop.index > 40 %}{% else %}<span class="cover cover-empty"></span>{% endif -%}
+      {%- projectImage project, project.data.cover, '', 'cover', loop.index > 40 -%}
       <span class="card-title">{{ project.data.title | l(lang) }}</span>
     </a>
   </li>

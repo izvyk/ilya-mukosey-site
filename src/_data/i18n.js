@@ -53,7 +53,6 @@ module.exports = {
     },
   },
   notFound: {
-    title: { ru: 'Страница не найдена', en: 'Page not found' },
     text: { ru: 'Такой страницы нет. Попробуйте', en: 'There is no such page. Try' },
   },
 };

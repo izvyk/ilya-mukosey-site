@@ -37,7 +37,7 @@
   {%- endif %}
   {%- block head %}{% endblock %}
 </head>
-<body class="{{ bodyClass }}">
+<body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
   {%- if not env.dev %}<noscript><div><img src="https://mc.yandex.ru/watch/{{ site.metrikaId }}" style="position:absolute;left:-9999px" alt=""></div></noscript>{% endif %}
   {%- block body %}
   {% include "header.njk" %}

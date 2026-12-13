@@ -85,7 +85,7 @@ img, svg { display: block; }
 }
 
 // Shared text styles from the legacy site.
-.decor, .site-nav, .lang-switch, .project-sections a, .category-bar, .facts dt, .press .outlet, .bio h2 {
+.decor, .site-nav, .lang-switch, .project-sections a, .category-bar, .facts dt, .press .outlet {
   text-transform: uppercase;
 }
 
@@ -93,6 +93,18 @@ img, svg { display: block; }
   font-size: var(--text);
   font-weight: bold;
   padding: 8px 0 3px;
+}
+
+// Text links, underlined until hovered (legacy A.wbg / A.itxt).
+.crumbs, .facts, .text, .bio {
+  a { text-decoration: underline; }
+  a:hover { text-decoration: none; }
+}
+
+// Quiet grey links that turn red and underlined on hover (legacy A.PG).
+.press a, .link-list a {
+  color: var(--link-quiet);
+  &:hover { color: var(--accent); text-decoration: underline; }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -144,16 +156,9 @@ body:not(.home) {
   margin-top: 4px;
 }
 
-.crumbs {
-  margin-top: 4px;
-  a { text-decoration: underline; }
-  a:hover { text-decoration: none; }
-}
+.crumbs { margin-top: 4px; }
 
-.lang-switch {
-  font-size: var(--text);
-  &:hover { color: var(--accent); }
-}
+.lang-switch { font-size: var(--text); }
 
 .counter {
   grid-column: 3;
@@ -193,7 +198,10 @@ body:not(.home) {
     position: relative;
     display: inline-block;
   }
-  a:hover, a:focus-visible { color: var(--accent); top: -3px; } // legacy A.LM:hover
+  // Hovered, or the category shown (legacy A.LM:hover, TD.LM A.fwB); projects.njk lights up
+  // the categories of a hovered project the same way.
+  a:is(:hover, :focus-visible, .is-current) { color: var(--accent); top: -3px; }
+  a.is-current { font-weight: bold; }
 }
 
 @include narrow {
@@ -244,7 +252,7 @@ body:not(.home) {
   box-shadow: 0 0 0 1px var(--accent);
 }
 
-.card a:is(:hover, :focus-visible) .cover { @include ringed; }
+.card a:is(:hover, :focus-visible) .cover { @include ringed; } // projects.njk adds hovered categories
 
 // Images draw over a grey box of their size, so a slow server shows the layout at once, and
 // fade in once loaded instead of being drawn piece by piece as the bytes arrive.
@@ -299,7 +307,9 @@ body:not(.home) {
   .slide-count { color: var(--muted); }
 }
 
-// With JavaScript the caption and counter are shown in the header, as on the legacy site.
+// With JavaScript one view shows at a time, and its caption and counter are shown in the header,
+// as on the legacy site.
+.js .project :is(.slide, .info):not(.is-current) { display: none; }
 .js .project .slide figcaption { @extend .visually-hidden; }
 // Without JavaScript the <noscript> copy of an embed shows instead of the empty one.
 html:not(.js) iframe[data-src] { display: none; }
@@ -325,31 +335,21 @@ html:not(.js) iframe[data-src] { display: none; }
   > div + div::before { content: "// "; }
   dt { display: inline; font-weight: bold; }
   dd { display: inline; margin-right: 0.5em; }
-  a { text-decoration: underline; }
-  a:hover { text-decoration: none; }
 }
 
-.text {
-  p { margin-bottom: 0.15em; }
-  a { text-decoration: underline; }
-  a:hover { text-decoration: none; }
-}
+.text p { margin-bottom: 0.15em; }
 
 .link-list {
   padding-left: 15px;
   font-size: 12px;
 
-  a {
-    color: var(--link-quiet);
-    &::before {
-      content: "";
-      display: inline-block;
-      width: 15px; // legacy linkB.gif
-      height: 9px;
-      background: currentColor;
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 9'%3E%3Cpath d='M0 4.5h8.5M4.5.5l4 4-4 4' fill='none' stroke='%23000'/%3E%3C/svg%3E") left center / 15px 9px no-repeat;
-    }
-    &:hover { color: var(--accent); text-decoration: underline; }
+  a::before {
+    content: "";
+    display: inline-block;
+    width: 15px; // legacy linkB.gif
+    height: 9px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 9'%3E%3Cpath d='M0 4.5h8.5M4.5.5l4 4-4 4' fill='none' stroke='%23000'/%3E%3C/svg%3E") left center / 15px 9px no-repeat;
   }
 }
 
@@ -360,15 +360,12 @@ html:not(.js) iframe[data-src] { display: none; }
   .js .project .viewer { position: relative; padding: 0; }
 
   .js .project .slide, .js .project .info {
-    display: none;
     position: absolute;
     inset: 0 var(--edge) 10px 0;
     margin: 0;
   }
 
-  .js .project .slide.is-current { display: block; }
-  .js .project .info.is-current {
-    display: block;
+  .js .project .info {
     overflow: auto;
     // The text column ends at --content-right; the scrollbar stays at the page edge.
     padding-right: calc(var(--content-right) - var(--edge));
@@ -379,7 +376,6 @@ html:not(.js) iframe[data-src] { display: none; }
     // aligned left as on the legacy site, so its grey placeholder is exactly where the image lands.
     container-type: size;
     picture { position: absolute; top: 50%; left: 0; width: min(100cqw, 100cqh * var(--ratio)); height: auto; transform: translateY(-50%); }
-    img { display: block; width: 100%; height: 100%; }
   }
 
   // An embed fills the slide; a PDF's "open file" link takes its own line below it.
@@ -447,8 +443,6 @@ html:not(.js) iframe[data-src] { display: none; }
     a:hover { left: 0; }
   }
   .viewer { grid-column: 1; padding: 0 var(--edge); }
-  .js .project .slide, .js .project .info { display: none; }
-  .js .project .is-current { display: block; }
   // Tapping the left or right third of an image flips it; embeds keep their taps.
   .js .project .slide .slide-nav {
     display: block;
@@ -499,7 +493,6 @@ html:not(.js) iframe[data-src] { display: none; }
 
   &:target { display: block; }
   &:hover { color: var(--accent); }
-  picture { width: 100%; height: 100%; }
   img { width: 100%; height: 100%; object-fit: contain; }
 
   &::before {
@@ -531,8 +524,6 @@ html:not(.js) iframe[data-src] { display: none; }
 
   .press-items { padding-top: 5px; line-height: 20px; }
   .outlet { font-weight: bold; }
-  a { color: var(--link-quiet); }
-  a:hover { color: var(--accent); text-decoration: underline; }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -544,10 +535,7 @@ html:not(.js) iframe[data-src] { display: none; }
   padding: 0 calc(60px - var(--edge)) 30px var(--indent);
   font-size: var(--text);
 
-  a { text-decoration: underline; }
-  a:hover { text-decoration: none; }
-  h2 { font-size: var(--text); font-weight: bold; padding: 1em 0 2px; }
-  p { margin: 0; }
+  .decor { padding: 1em 0 2px; }
 }
 
 .bio-photo {
@@ -600,8 +588,6 @@ body.home {
   svg { width: 100%; height: auto; }
 }
 
-.home-nav p { margin: 0; }
-
 .fish {
   width: calc(41px * 10);
   max-width: 100%;
@@ -636,6 +622,3 @@ body.home {
   a { text-decoration: underline; }
   .fish { width: calc(41px * 5); margin-top: 30px; }
 }
-
-// Long menu labels break at the soft hyphen kept from the legacy data ("Визуали-зации").
-.project-sections a { hyphens: manual; }

@@ -5,7 +5,6 @@ const Image = require('@11ty/eleventy-img').default;
 const htmlmin = require('html-minifier-terser');
 const markdownIt = require('markdown-it');
 const sass = require('sass');
-
 const YAML = require('yaml');
 
 const site = require('./src/_data/site.json');
@@ -28,6 +27,9 @@ md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
 
 const escapeAttribute = value => String(value ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const langPrefix = lang => (lang === LANGS[0] ? '' : `/${lang}`);
+const otherLang = lang => LANGS.find(other => other !== lang);
+// Read on every build, so edits made while serving show up.
+const readCategories = () => YAML.parse(fs.readFileSync('src/_data/categories.yaml', 'utf8'));
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addDataExtension('yaml', contents => YAML.parse(contents));
@@ -106,11 +108,6 @@ module.exports = function (eleventyConfig) {
     return pictureHtml(await responsiveImage(path.join('src', 'assets', file), widths), { alt, sizes, className, lazy });
   });
 
-  eleventyConfig.addAsyncShortcode('assetImageUrl', async function (file, width = 1600) {
-    const metadata = await responsiveImage(path.join('src', 'assets', file), [width]);
-    return metadata.jpeg[metadata.jpeg.length - 1].url;
-  });
-
   eleventyConfig.addAsyncShortcode('ogImage', async function (project) {
     const file = project?.data.sections?.flatMap(s => s.items).find(item => item.image)?.image;
     // Pages without a project image (home, lists, awards...) preview with the wordmark.
@@ -137,7 +134,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter('plain', text => String(text ?? '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\\(.)/g, '$1').replace(/[*_`#>]/g, '').replace(/\s+/g, ' ').trim());
   eleventyConfig.addFilter('truncate', (text, length = 160) => (text.length > length ? text.slice(0, length - 1).replace(/\s+\S*$/, '') + '…' : text));
   eleventyConfig.addFilter('localUrl', (url, lang) => langPrefix(lang) + url);
-  eleventyConfig.addFilter('otherLang', lang => LANGS.find(other => other !== lang));
+  eleventyConfig.addFilter('otherLang', otherLang);
   eleventyConfig.addFilter('byYear', items => {
     const groups = [];
     // Newest year first, keeping the file order within a year.
@@ -180,31 +177,30 @@ module.exports = function (eleventyConfig) {
     || (a.data.rank ?? -1) - (b.data.rank ?? -1)
     || a.data.title.ru.localeCompare(b.data.title.ru, 'ru');
 
-  eleventyConfig.addCollection('projects', api => api.getFilteredByGlob('src/projects/*/index.md')
-    .filter(p => p.data.draft !== true)
-    .sort(byOrder)
-    .map(p => {
-      p.data.slug = p.fileSlug;
-      return p;
-    }));
+  // Projects shown on the site (not drafts), in list order.
+  const published = api => api.getFilteredByGlob('src/projects/*/index.md').filter(p => p.data.draft !== true).sort(byOrder);
+  eleventyConfig.addCollection('projects', published);
 
   const projectUrl = (slug, lang) => `${langPrefix(lang)}/projects/${slug}/`;
   eleventyConfig.addFilter('projectUrl', projectUrl);
-
-  eleventyConfig.addCollection('projectPages', api => {
-    const projects = api.getFilteredByGlob('src/projects/*/index.md').filter(p => p.data.draft !== true).sort(byOrder);
-    return LANGS.flatMap(lang => projects.map(project => ({
-      lang,
-      project,
-      url: projectUrl(project.fileSlug, lang),
-      altUrl: projectUrl(project.fileSlug, LANGS.find(other => other !== lang)),
-    })));
+  // A project by its folder name; data pointing at a missing project fails the build.
+  eleventyConfig.addFilter('projectBySlug', (projects, slug, where) => {
+    const project = projects.find(p => p.fileSlug === slug);
+    if (!project) throw new Error(`${where}: no project "${slug}" in src/projects/`);
+    return project;
   });
+
+  eleventyConfig.addCollection('projectPages', api => LANGS.flatMap(lang => published(api).map(project => ({
+    lang,
+    project,
+    url: projectUrl(project.fileSlug, lang),
+    altUrl: projectUrl(project.fileSlug, otherLang(lang)),
+  }))));
 
   // Categories that have at least one project; the legacy site hid empty ones too.
   const usedCategories = api => {
-    const used = new Set(api.getFilteredByGlob('src/projects/*/index.md').filter(p => p.data.draft !== true).flatMap(p => p.data.categories || []));
-    return YAML.parse(fs.readFileSync('src/_data/categories.yaml', 'utf8')).filter(c => used.has(c.id));
+    const used = new Set(published(api).flatMap(p => p.data.categories || []));
+    return readCategories().filter(c => used.has(c.id));
   };
   eleventyConfig.addCollection('usedCategories', usedCategories);
 
@@ -216,20 +212,19 @@ module.exports = function (eleventyConfig) {
         lang,
         category,
         url: `${langPrefix(lang)}/projects/${suffix}`,
-        altUrl: `${langPrefix(LANGS.find(other => other !== lang))}/projects/${suffix}`,
+        altUrl: `${langPrefix(otherLang(lang))}/projects/${suffix}`,
       };
     }));
   });
 
-  // Old addresses (/data/<id>.html?lang=en, port.html?type=N) keep working as redirect pages.
   // Old addresses (/data/<id>.html?lang=en&part=2&pic=3, port.html?type=N) keep working as redirect pages.
   eleventyConfig.addCollection('legacyRedirects', api => {
-    const projects = api.getFilteredByGlob('src/projects/*/index.md').filter(p => p.data.legacyId && p.data.draft !== true);
+    const projects = published(api).filter(p => p.data.legacyId);
     // Legacy gallery section index -> new section index, written by scripts/migrate-legacy.mjs.
     const legacySections = JSON.parse(fs.readFileSync('src/_data/legacy-sections.json', 'utf8'));
     // Category ids by legacy index (?type=N); an empty category has no page, so it maps to "".
     const used = new Set(usedCategories(api).map(c => c.id));
-    const categoryIds = YAML.parse(fs.readFileSync('src/_data/categories.yaml', 'utf8')).map(c => (used.has(c.id) ? c.id : ''));
+    const categoryIds = readCategories().map(c => (used.has(c.id) ? c.id : ''));
     const page = (from, to, extra = {}) => ({ from, to: { ru: to, en: `/en${to}` }, ...extra });
     return [
       ...projects.map(p => page(`/data/${p.data.legacyId}.html`, `/projects/${p.fileSlug}/`, { sections: legacySections[p.data.legacyId] || {} })),
@@ -247,7 +242,6 @@ module.exports = function (eleventyConfig) {
   // ------------------------------------------------------------------------------------------
   // Styles: src/styles/site.scss becomes /assets/site.css.
 
-  eleventyConfig.addTemplateFormats('scss');
   eleventyConfig.addExtension('scss', {
     outputFileExtension: 'css',
     compile(input, inputPath) {
@@ -273,12 +267,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy('src/assets/js');
   eleventyConfig.addPassthroughCopy('src/assets/svg');
   eleventyConfig.addPassthroughCopy('src/admin');
-  eleventyConfig.ignores.add('src/admin/**');
-  eleventyConfig.ignores.add('src/legacy/**');
-  eleventyConfig.ignores.add('src/static/**');
-  eleventyConfig.ignores.add('README.md');
-  eleventyConfig.ignores.add('migration-report.md');
-  eleventyConfig.ignores.add('CONTENT-ISSUES.md');
+  // No ignores needed for these folders: their .html, .yml and .pdf files are not template
+  // formats (templateFormats below), and files beside src/ are outside the input folder.
 
   eleventyConfig.setServerOptions({ showAllHosts: false });
 

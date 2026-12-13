@@ -9,11 +9,11 @@
 
   const root = document.querySelector('.project');
   if (!root) return;
+  // In gallery order: the slides, then the text view; a view's place in it is its counter number.
   const views = [...root.querySelectorAll('.slide, .info')];
   const menu = [...root.querySelectorAll('.project-sections a')];
   const caption = document.querySelector('[data-caption-target]');
   const counter = document.querySelector('[data-counter-target]');
-  const total = Number(root.dataset.total);
   let current = null;
 
   const byId = id => views.find(view => view.id === id);
@@ -24,7 +24,6 @@
     current?.classList.remove('is-current');
     view.classList.add('is-current');
     current = view;
-    root.classList.toggle('shows-info', view.id === 'info');
 
     // Load this slide's image now and the next one in the background, so flipping feels instant.
     const nextId = view.querySelector(':scope > .slide-nav.next')?.getAttribute('href')?.slice(1);
@@ -43,7 +42,7 @@
       if (active) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
     }
     if (caption) caption.textContent = view.dataset.caption ? ' / ' + view.dataset.caption : '';
-    if (counter) counter.textContent = `${view.dataset.position}/${total}`;
+    if (counter) counter.textContent = `${views.indexOf(view) + 1}/${views.length}`;
   }
 
   const go = (direction, replace = true) => {
@@ -55,7 +54,6 @@
 
   window.addEventListener('hashchange', () => show(location.hash.slice(1)));
   show(location.hash.slice(1));
-  root.classList.add('is-ready');
 
   document.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input, textarea, select, [contenteditable]')) return;

@@ -1,26 +1,24 @@
 ---
-pagination: { data: site.langs, size: 1, alias: lang }
-permalink: "{{ '/awards/' if lang == 'ru' else '/en/awards/' }}"
-bodyClass: awards-page
+pagination: { data: site.langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ '/awards/' | localUrl(lang) }}"
 current: awards
 eleventyComputed:
   title: "mukosey: {{ 'nav.awards' | t(lang) }}"
-  altUrl: "{{ '/en/awards/' if lang == 'ru' else '/awards/' }}"
+  altUrl: "{{ '/awards/' | localUrl(lang | otherLang) }}"
 ---
 {% extends "base.njk" %}
-{%- set p = '' if lang == 'ru' else '/en' %}
 {%- set crumbs = [{ title: 'nav.awards' | t(lang) }] %}
 {% block main %}
 <ul class="awards" role="list">
   {%- for award in awards %}
-  {%- set project = (collections.projects | where('fileSlug', award.project))[0] %}
+  {%- set project = collections.projects | projectBySlug(award.project, 'src/_data/awards.yaml, award "' + award.id + '"') %}
   {%- set projectHref = award.project | projectUrl(lang) %}
   <li class="award" id="{{ award.id }}">
-    <a class="award-cover" href="{{ projectHref }}" tabindex="-1" aria-hidden="true">{% if project and project.data.cover %}{% projectImage project, project.data.cover, '', 'cover', loop.index > 6 %}{% endif %}</a>
+    <a class="award-cover" href="{{ projectHref }}" tabindex="-1" aria-hidden="true">{% projectImage project, project.data.cover, '', 'cover', loop.index > 6 %}</a>
     <dl>
       <div class="award-year"><dt class="visually-hidden">{{ 'awards.year' | t(lang) }}</dt><dd>{{ award.year }}</dd></div>
       <div><dt>{{ 'awards.competition' | t(lang) }}:</dt> <dd>{% if award.url %}<a href="{{ award.url }}" target="_blank" rel="noopener" title="{{ 'awards.competitionPage' | t(lang) }}">{{ award.competition | l(lang) }}</a>{% else %}{{ award.competition | l(lang) }}{% endif %}</dd></div>
-      <div class="award-project"><dt>{{ 'awards.project' | t(lang) }}:</dt> <dd><a href="{{ projectHref }}">{{ project.data.title | l(lang) if project else award.project }}</a></dd></div>
+      <div class="award-project"><dt>{{ 'awards.project' | t(lang) }}:</dt> <dd><a href="{{ projectHref }}">{{ project.data.title | l(lang) }}</a></dd></div>
       <div><dt>{{ 'awards.award' | t(lang) }}:</dt> <dd>{% if award.diploma %}<a href="#diploma-{{ award.id }}" title="{{ 'awards.diploma' | t(lang) }}">{{ award.award | l(lang) }}</a>{% else %}{{ award.award | l(lang) }}{% endif %}</dd></div>
     </dl>
   </li>

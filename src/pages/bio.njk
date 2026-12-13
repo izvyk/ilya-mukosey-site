@@ -1,11 +1,10 @@
 ---
-pagination: { data: site.langs, size: 1, alias: lang }
-permalink: "{{ '/bio/' if lang == 'ru' else '/en/bio/' }}"
-bodyClass: bio-page
+pagination: { data: site.langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ '/bio/' | localUrl(lang) }}"
 current: bio
 eleventyComputed:
   title: "mukosey: {{ 'name' | t(lang) }}"
-  altUrl: "{{ '/en/bio/' if lang == 'ru' else '/bio/' }}"
+  altUrl: "{{ '/bio/' | localUrl(lang | otherLang) }}"
 ---
 {% extends "base.njk" %}
 {%- set b = bio[lang] %}
@@ -16,7 +15,7 @@ eleventyComputed:
   <div class="bio-intro">{{ b.intro | md | safe }}</div>
   {%- for section in b.sections %}
   <section>
-    <h2>{{ section.title }}</h2>
+    <h2 class="decor">{{ section.title }}</h2>
     <dl class="bio-rows">
       {%- for row in section.rows %}
       <div{% if not row.years %} class="wide"{% endif %}>{% if row.years %}<dt>{{ row.years }}</dt>{% endif %}<dd>{{ row.text | md | safe if not row.years else row.text | mdInline | safe }}</dd></div>

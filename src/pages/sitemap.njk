@@ -2,16 +2,16 @@
 permalink: /sitemap.xml
 eleventyExcludeFromCollections: true
 ---
+{#- Every page that exists in both languages, i.e. has an altUrl. Their paginations set
+    addAllPagesToCollections, otherwise only the first page of each would be in collections.all. -#}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-{%- set pairs = [['/', '/en/'], ['/projects/', '/en/projects/'], ['/awards/', '/en/awards/'], ['/press/', '/en/press/'], ['/bio/', '/en/bio/']] %}
-{%- for category in collections.usedCategories %}{% set pairs = (pairs.push(['/projects/' + category.id + '/', '/en/projects/' + category.id + '/']), pairs) %}{% endfor %}
-{%- for project in collections.projects %}{% set pairs = (pairs.push([project.fileSlug | projectUrl('ru'), project.fileSlug | projectUrl('en')]), pairs) %}{% endfor %}
-{%- for pair in pairs %}{% for url in pair %}
+{%- for item in collections.all %}{% if item.data.altUrl %}
   <url>
-    <loc>{{ site.url }}{{ url }}</loc>
-    <xhtml:link rel="alternate" hreflang="ru" href="{{ site.url }}{{ pair[0] }}"/>
-    <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}{{ pair[1] }}"/>
+    <loc>{{ site.url }}{{ item.url }}</loc>
+    {%- for lang in site.langs %}
+    <xhtml:link rel="alternate" hreflang="{{ lang }}" href="{{ site.url }}{{ item.url if lang == item.data.lang else item.data.altUrl }}"/>
+    {%- endfor %}
   </url>
-{%- endfor %}{% endfor %}
+{%- endif %}{% endfor %}
 </urlset>

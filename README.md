@@ -20,7 +20,7 @@ The first build converts every project image to WebP and JPEG, which takes a cou
 
 - Projects: `src/projects/<name>/index.md` with the project's images next to it. One file holds both languages. The folder name is the page address: `/projects/<name>/`.
 - Awards, press, biography: `src/_data/awards.yaml`, `press.yaml`, `bio.yaml`. Text fields use Markdown.
-- Contacts: `src/_data/contacts.json`. Categories: `src/_data/categories.yaml`; their order matters for old `port.html?type=N` links, and the CMS lists them in `src/admin/config.yml`.
+- Contacts: `src/_data/contacts.json`. Categories: `src/_data/categories.yaml`, also editable in the CMS (add only, at the end); their order matters for old `port.html?type=N` links.
 - Interface strings: `src/_data/i18n.js`.
 - Editing in the browser: Sveltia CMS at `/admin/` (sign in with a GitHub token, or "Work with Local Repository" in Chrome/Edge).
 

@@ -111,9 +111,3 @@ test('awards and press point to existing projects', () => {
     for (const slug of item.projects || []) assert.ok(slugs.has(slug), `press "${item.title.ru}": ${slug}`);
   }
 });
-
-test('CMS categories match the site categories', () => {
-  const config = YAML.parse(fs.readFileSync(path.join(root, 'src', 'admin', 'config.yml'), 'utf8'));
-  const field = config.collections.find(c => c.name === 'projects').fields.find(f => f.name === 'categories');
-  assert.deepEqual(field.options.map(o => o.value), readYaml('src/_data/categories.yaml').map(c => c.id));
-});
