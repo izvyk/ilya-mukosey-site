@@ -1,0 +1,191 @@
+# Awards. `project` is a project folder name; `diploma` a file in src/assets/awards/.
+- id: nagora
+  year: 2025
+  competition:
+    ru: Музейный Олимп
+    en: The Museum Olympus
+  award:
+    ru: Включён в шортлист в номинации «Экспозиция»
+    en: Shortlisted in nomination "Exposition"
+  project: na-gora-museum
+  url: https://museumolimp.ru/konkurs2025/shortlist_2025
+- id: htaymyr
+  year: 2022
+  competition:
+    ru: АРХИWOOD
+    en: ARCHIWOOD
+  award:
+    ru: Включён в шортлист в номинации «Арт-объект»
+    en: Shortlisted in nomination "Art-object"
+  project: hyperboloid
+  url: https://premiya.arhiwood.com/prize/archive/2022/?shortlist=y
+- id: amma
+  year: 2019
+  competition:
+    ru: АРХ Москва
+    en: ARCH Moscow
+  award:
+    ru: лауреат в номинации «Лучшая коллаборация»
+    en: Nomination "Best collab", laureate
+  project: amma-norilsk
+  diploma: amma.jpg
+- id: oh
+  year: 2019
+  competition:
+    ru: First-Time Filmmaker Sessions December 2019
+    en: First-Time Filmmaker Sessions December 2019
+  award:
+    ru: Official Selection
+    en: Official Selection
+  project: oh
+  url: https://liftoff.network/first-time-filmmakers-showcase/
+  diploma: oh.jpg
+- id: oh0
+  year: 2019
+  competition:
+    ru: Lift-Off Sessions December 2019
+    en: Lift-Off Sessions December 2019
+  award:
+    ru: Official Selection
+    en: Official Selection
+  project: oh
+  url: https://liftoff.network/first-time-filmmakers-showcase/
+  diploma: oh0.jpg
+- id: dmiblago
+  year: 2018
+  competition:
+    ru: "Международный фестиваль «Дом на Брестской приглашает: архитектура, дизайн, ландшафт»"
+    en: 'International Festival "House at Brestskaya Invites: Architecture, Design, Landscape"'
+  award:
+    ru: I место в номинации «Благоустройство территорий, реализация»
+    en: Nomination "Landscape Design Implementation", I place
+  project: around-the-breathe
+  url: http://dom6.ru/rezultaty-konkursa
+  diploma: dmiblago.jpg
+- id: rzh
+  year: 2017
+  competition:
+    ru: Международный конкурс на разработку архитектурного облика станций Московского метрополитена «Шереметьевская», «Ржевская» и «Стромынка»
+    en: International competition for Development of the Architectural and Artistic Concept of Moscow Metro Stations “Sheremetyevskaya”, “Rzhevskaya” and “Stromynka”
+  award:
+    ru: III место
+    en: III place
+  project: rzhevskaya
+  url: https://2017.design-metro.ru/ru
+  diploma: rzh.jpg
+- id: primety17
+  year: 2017
+  competition:
+    ru: Фестиваль АрхМосква 2017
+    en: ArchMoscow Festival 2017
+  award:
+    ru: Лучший просветительский проект
+    en: Best Educational Project
+  project: primety-gorodov-2017
+  url: https://archi.ru/russia/73972/nagrady-arkh-moskvy-next-xxii
+  diploma: primety17.jpg
+- id: dmiblago0
+  year: 2016
+  competition:
+    ru: Премия Правительства Москвы за лучший проект комплексного благоустройства природных и озелененных территорий г. Москвы
+    en: Award of Moscow Government for the Best Landscape Design of a Natural or Green territory in Moscow
+  award:
+    ru: II место
+    en: II place
+  project: around-the-breathe
+  url: http://www.dpioos.ru/eco/ru/contests/o_441539
+  diploma: dmiblago0.jpg
+- id: primety16
+  year: 2016
+  competition:
+    ru: Фестиваль АрхМосква 2016
+    en: ArchMoscow Festival 2016
+  award:
+    ru: Лучшая премьера
+    en: Best Premiere
+  project: primety-gorodov-2016
+  url: https://archi.ru/russia/69039/nagrady-arkh-moskvy-xxi
+  diploma: primety16.jpg
+- id: pk
+  year: 2013
+  competition:
+    ru: VI Архитектурная премия U-KON Art Проект
+    en: VI U-KON Art Project Architectural Award
+  award:
+    ru: Победитель в номинации «Многофункциональные здания»
+    en: Nomination "Multifunctional buildings", winner
+  project: rosso-riva
+  url: https://www.u-kon.ru/u-kon-art-proekt-2013.html
+  diploma: pk.jpg
+- id: marfino
+  year: 2012
+  competition:
+    ru: XIII Фестиваль «Ландшафтная архитектура. Взгляд из дома», Москва
+    en: XIII Festival «Landscape Architecture. View from Home», Moscow
+  award:
+    ru: II место в номинации «Городские дворовые пространства» (реализация)
+    en: Nomination "Urban courtyard areas" (realisation), II place
+  project: landscaping-marfino
+  diploma: marfino.jpg
+- id: marfino0
+  year: 2011
+  competition:
+    ru: XII Фестиваль «Ландшафтная архитектура. Взгляд из дома», Москва
+    en: XII Festival «Landscape Architecture. View from Home», Moscow
+  award:
+    ru: III место в номинации «Проект городских дворовых пространств»
+    en: Nomination "Urban courtyard areas" (project), III place
+  project: landscaping-marfino
+  diploma: marfino0.jpg
+- id: besedki
+  year: 2011
+  competition:
+    ru: Премия ArchiWOOD
+    en: ArchiWOOD Award
+  award:
+    ru: Победитель в номинации «Дизайн городской среды»
+    en: Urban Design nomination winner
+  project: marfino-pergolas
+  url: http://premiya.arhiwood.com/prize/contestant_archive/?view_mode=result&year=2011
+  diploma: besedki.jpg
+- id: funky
+  year: 2011
+  competition:
+    ru: XIII Фестиваль архитектуры и дизайна интерьера «Под крышей дома»
+    en: XIII International Festival of Architecture and Interior Design "Under the Roof of Home"
+  award:
+    ru: III место в номинации «Общественный интерьер»
+    en: Nomination "Public interior", III place
+  project: funky-banki
+  diploma: funky.jpg
+- id: funky0
+  year: 2011
+  competition:
+    ru: XIII Фестиваль архитектуры и дизайна интерьера «Под крышей дома», Москва
+    en: XIII International Festival of Architecture and Interior Design "Under the Roof of Home", Moscow
+  award:
+    ru: II место в номинации «Деталь»
+    en: Nomination "Detail", II place
+  project: funky-banki
+  diploma: funky0.jpg
+- id: 12bashen
+  year: 2011
+  competition:
+    ru: 12 башен
+    en: The 12 Towers
+  award:
+    ru: Победитель
+    en: Winner
+  project: george-the-victorious
+  diploma: 12bashen.jpg
+- id: samogon
+  year: 2007
+  competition:
+    ru: Дом-автоном / Дача 21 века
+    en: Dom-avtonom (Autonomous House) / the 21c dacha
+  award:
+    ru: Поощрительная премия
+    en: Honorable Mention
+  project: single-malt-house
+  url: https://web.archive.org/web/20160727052448/http://prorus.net:80/archiv/pr54
+  diploma: samogon.jpg

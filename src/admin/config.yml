@@ -1,0 +1,314 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5.7.5/schema/sveltia-cms.json
+# Sveltia CMS for mukosey.com. Every project field holds both languages side by side.
+backend:
+  name: github
+  repo: izvyk/ilya-mukosey-site
+  branch: master
+  # Until an OAuth Worker is set up, sign in with a GitHub token or use local editing.
+  auth_methods: [token]
+
+site_url: https://mukosey.com
+
+media_folder: src/assets/uploads
+public_folder: /assets/uploads
+media_libraries:
+  default:
+    config:
+      max_file_size: 15728640
+      slugify_filename: true
+      # Uploads are scaled to 2x the largest size the site generates (1600px slides).
+      transformations:
+        raster_image:
+          format: webp
+          quality: 90
+          width: 3200
+          height: 3200
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: projects
+    label: Проекты / Projects
+    label_singular: Проект / Project
+    folder: src/projects
+    # Each project is a folder: index.md plus its images.
+    path: '{{slug}}/index'
+    media_folder: ''
+    public_folder: ''
+    create: true
+    extension: md
+    format: frontmatter
+    slug: '{{fields.title.en}}'
+    identifier_field: title.ru
+    summary: '{{fields.title.ru}} / {{fields.title.en}} ({{fields.year}})'
+    thumbnail: cover
+    sortable_fields:
+      fields: [year, title.ru]
+      default: { field: year, direction: descending }
+    editor:
+      preview: false
+    fields:
+      - name: title
+        label: Короткое название / Short title
+        widget: object
+        hint: Подпись под иконкой и в адресе страницы (из английского названия). / Shown under the icon; the page address comes from the English title.
+        fields:
+          - { name: ru, label: Русский, widget: string }
+          - { name: en, label: English, widget: string }
+      - name: heading
+        label: Полное название / Full title
+        widget: object
+        required: false
+        fields:
+          - { name: ru, label: Русский, widget: string, required: false }
+          - { name: en, label: English, widget: string, required: false }
+      - name: year
+        label: Год / Year
+        widget: number
+        value_type: int
+        min: 1990
+        max: 2100
+      - name: categories
+        label: Категории / Categories
+        widget: select
+        multiple: true
+        min: 1
+        options:
+          - { label: Здания / Buildings, value: buildings }
+          - { label: Территории / Territories, value: territories }
+          - { label: Транспорт / Transport, value: transport }
+          - { label: Интерьеры / Interiors, value: interiors }
+          - { label: Жилые интерьеры / Residential Interiors, value: residential-interiors }
+          - { label: Малые формы / Small Objects, value: small-objects }
+          - { label: 'Выставки, фестивали / Exhibitions & Festivals', value: exhibitions }
+          - { label: Идеи / Concepts, value: concepts }
+          - { label: Медиа / Media, value: media }
+          - { label: Образование и культура / Education & Culture, value: education-culture }
+      - name: cover
+        label: Иконка / Icon
+        widget: image
+        choose_url: false
+        hint: Квадратная картинка, на сайте показывается в круге. / Square image, shown as a circle.
+      - name: start
+        label: Что показывать сначала / Opening view
+        widget: select
+        default: '0'
+        options:
+          - { label: Первый раздел / First section, value: '0' }
+          - { label: Второй раздел / Second section, value: '1' }
+          - { label: Третий раздел / Third section, value: '2' }
+          - { label: Четвёртый раздел / Fourth section, value: '3' }
+          - { label: Пятый раздел / Fifth section, value: '4' }
+          - { label: Текст (Инфо) / Text (Info), value: info }
+      - name: facts
+        label: Характеристики / Facts
+        label_singular: Строка / Row
+        widget: list
+        required: false
+        summary: '{{fields.label.ru}}: {{fields.value.ru}}'
+        hint: 'Например: Место, Площадь, Авторы. В значениях работает Markdown: **жирный**, [ссылка](https://...).'
+        fields:
+          - name: label
+            label: Название / Label
+            widget: object
+            fields:
+              - { name: ru, label: Русский, widget: string }
+              - { name: en, label: English, widget: string }
+          - name: value
+            label: Значение / Value
+            widget: object
+            fields:
+              - { name: ru, label: Русский, widget: string }
+              - { name: en, label: English, widget: string }
+      - name: sections
+        label: Разделы галереи / Gallery sections
+        label_singular: Раздел / Section
+        widget: list
+        required: false
+        summary: '{{fields.title.ru}}'
+        hint: Пункты меню слева внизу (Графика, Фото, Видео, Карты...). / The menu at the bottom left.
+        fields:
+          - name: title
+            label: Название раздела / Section name
+            widget: object
+            fields:
+              - { name: ru, label: Русский, widget: string }
+              - { name: en, label: English, widget: string }
+          - name: items
+            label: Кадры / Slides
+            label_singular: Кадр / Slide
+            widget: list
+            min: 1
+            summary: '{{fields.image}}{{fields.embed}}'
+            fields:
+              - name: image
+                label: Картинка / Image
+                widget: image
+                required: false
+                choose_url: false
+              - name: embed
+                label: Или встроенное видео / карта / Or an embed URL
+                widget: string
+                required: false
+                hint: 'Адрес для iframe: https://www.youtube.com/embed/..., https://yandex.ru/map-widget/..., https://www.google.com/maps/embed?... или PDF.'
+                pattern: ['^(https://|/)', 'Адрес должен начинаться с https:// / Must start with https://']
+              - name: caption
+                label: Подпись / Caption
+                widget: object
+                required: false
+                fields:
+                  - { name: ru, label: Русский, widget: string, required: false }
+                  - { name: en, label: English, widget: string, required: false }
+      - name: text
+        label: Описание / Description
+        widget: object
+        required: false
+        fields:
+          # Text formatting only: images inserted into text would not reach the site.
+          - { name: ru, label: Русский, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list, quote], editor_components: [], required: false }
+          - { name: en, label: English, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list, quote], editor_components: [], required: false }
+      - name: links
+        label: Ссылки / Links
+        label_singular: Ссылка / Link
+        widget: list
+        required: false
+        summary: '{{fields.title.ru}}'
+        fields:
+          - name: title
+            label: Текст ссылки / Link text
+            widget: object
+            fields:
+              - { name: ru, label: Русский, widget: string }
+              - { name: en, label: English, widget: string }
+          - { name: url, label: Адрес / URL, widget: string }
+      - name: related
+        label: Связанные проекты / Connected projects
+        widget: relation
+        collection: projects
+        value_field: '{{slug}}'
+        search_fields: [title.ru, title.en]
+        display_fields: ['{{title.ru}} / {{title.en}}']
+        multiple: true
+        required: false
+      - name: rank
+        label: Порядок внутри года / Order within the year
+        widget: number
+        value_type: int
+        required: false
+        hint: Проекты идут по годам, новые сначала; внутри года меньшее число раньше. Пусто = в начале года. / Lower comes first within a year.
+      - name: draft
+        label: Скрыть с сайта / Hide from site
+        widget: boolean
+        required: false
+        default: false
+      - name: legacyId
+        label: Имя на старом сайте / Old site id
+        widget: string
+        required: false
+        hint: Для переадресации со старых адресов /data/<имя>.html. Не менять. / Keeps old links working; do not change.
+
+  - name: data
+    label: Награды, пресса, био / Awards, press, bio
+    editor:
+      preview: false
+    files:
+      - name: awards
+        label: Награды / Awards
+        file: src/_data/awards.yaml
+        media_folder: /src/assets/awards
+        public_folder: ''
+        fields:
+          - name: awards
+            label: Награды / Awards
+            label_singular: Награда / Award
+            widget: list
+            root: true
+            summary: '{{fields.year}} {{fields.competition.ru}}'
+            fields:
+              - { name: id, label: Якорь / Anchor id, widget: string, hint: 'Латиницей, уникальный: адрес /awards/#id. / Latin letters, unique.' }
+              - { name: year, label: Год / Year, widget: number, value_type: int }
+              - name: competition
+                label: Конкурс / Competition
+                widget: object
+                fields:
+                  - { name: ru, label: Русский, widget: string }
+                  - { name: en, label: English, widget: string }
+              - name: award
+                label: Награда / Award
+                widget: object
+                fields:
+                  - { name: ru, label: Русский, widget: string }
+                  - { name: en, label: English, widget: string }
+              - { name: project, label: Проект / Project, widget: relation, collection: projects, value_field: '{{slug}}', search_fields: [title.ru, title.en], display_fields: ['{{title.ru}}'] }
+              - { name: url, label: Страница конкурса / Competition page, widget: string, required: false }
+              - { name: diploma, label: Диплом / Certificate, widget: image, required: false, choose_url: false }
+
+      - name: press
+        label: Пресса / Press
+        file: src/_data/press.yaml
+        fields:
+          - name: press
+            label: Публикации / Press
+            label_singular: Публикация / Article
+            widget: list
+            root: true
+            summary: '{{fields.year}} {{fields.outlet.ru}}: {{fields.title.ru}}'
+            hint: Новые сверху. / Newest first.
+            fields:
+              - { name: year, label: Год / Year, widget: number, value_type: int }
+              - name: outlet
+                label: Издание / Outlet
+                widget: object
+                fields:
+                  - { name: ru, label: Русский, widget: string }
+                  - { name: en, label: English, widget: string }
+              - name: title
+                label: Заголовок / Title
+                widget: object
+                fields:
+                  - { name: ru, label: Русский, widget: string }
+                  - { name: en, label: English, widget: string }
+              - { name: url, label: Адрес / URL, widget: string }
+              - { name: projects, label: О каких проектах / Projects, widget: relation, collection: projects, value_field: '{{slug}}', search_fields: [title.ru, title.en], display_fields: ['{{title.ru}}'], multiple: true, required: false }
+
+      - name: bio
+        label: Био / Bio
+        file: src/_data/bio.yaml
+        media_folder: /src/assets/bio
+        public_folder: ''
+        fields:
+          - { name: photo, label: Фото / Photo, widget: image, required: false, choose_url: false }
+          - name: ru
+            label: Русский
+            widget: object
+            fields: &bio_fields
+              - { name: intro, label: Вступление / Intro, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list, quote], editor_components: [] }
+              - name: sections
+                label: Разделы / Sections
+                label_singular: Раздел / Section
+                widget: list
+                summary: '{{fields.title}}'
+                fields:
+                  - { name: title, label: Заголовок / Heading, widget: string }
+                  - name: rows
+                    label: Строки / Rows
+                    label_singular: Строка / Row
+                    widget: list
+                    summary: '{{fields.years}} {{fields.text}}'
+                    fields:
+                      - { name: years, label: Годы / Years, widget: string, required: false, hint: Пусто = текст на всю ширину. / Empty = full-width text. }
+                      - { name: text, label: Текст / Text, widget: text, hint: 'Markdown: [ссылка](https://...)' }
+          - name: en
+            label: English
+            widget: object
+            fields: *bio_fields
+
+      - name: site
+        label: Контакты / Contacts
+        file: src/_data/contacts.json
+        fields:
+          - { name: email, label: E-mail, widget: string }
+          - { name: telegram, label: Telegram, widget: string, hint: 'Без @ / Without @' }
+          - { name: phone, label: Телефон / Phone, widget: string }

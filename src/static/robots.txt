@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /data/images/
+Clean-param: type&lang&part&pic
+
+Sitemap: https://mukosey.com/sitemap.xml

@@ -1,0 +1,17 @@
+---
+permalink: /404.html
+lang: ru
+bodyClass: not-found
+noindex: true
+eleventyExcludeFromCollections: true
+title: "mukosey: 404"
+---
+{% extends "base.njk" %}
+{%- set crumbs = [{ title: '404' }] %}
+{% block main %}
+<div class="not-found-text">
+  <p>{{ 'notFound.text' | t('ru') }} <a href="/projects/">{{ 'nav.projects' | t('ru') | lower }}</a> / <a href="/">mukosey.com</a></p>
+  <p lang="en">{{ 'notFound.text' | t('en') }} <a href="/en/projects/">{{ 'nav.projects' | t('en') | lower }}</a> / <a href="/en/">mukosey.com</a></p>
+  <div class="fish">{% svg "walking-fish" %}</div>
+</div>
+{% endblock %}

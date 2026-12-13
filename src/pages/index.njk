@@ -1,0 +1,34 @@
+---
+# Bilingual home page; /en/ repeats it so English visitors land on a page of their language.
+pagination: { data: site.langs, size: 1, alias: lang }
+permalink: "{{ '/' if lang == 'ru' else '/en/' }}"
+bodyClass: home
+eleventyComputed:
+  title: "{{ 'home.title' | t(lang) }}"
+  altUrl: "{{ '/en/' if lang == 'ru' else '/' }}"
+---
+{% extends "base.njk" %}
+{% block verification %}
+  <meta name="yandex-verification" content="a6d380ff620f40b5">
+  <meta name="yandex-verification" content="f459e5e40d5823c7">
+  <meta name="google-site-verification" content="xhL37JA_Uoh-nIKdbOvinSKUWqtn89CuAZ5wCtKORsM">
+  <meta name="google-site-verification" content="IGPtiylzeC4AX1fFBPfYzYWFmKoNChxjKUiyHOgUW9s">
+{% endblock %}
+{% block body %}
+<main class="home-main">
+  <div class="wordmark" role="img" aria-label="MUKOSEY architecture : design : media">{% svg "logo-wordmark" %}</div>
+  <nav class="home-nav">
+    <p><a href="/bio/" lang="ru">Илья Мукосей</a> / <a href="/en/bio/" lang="en">Ilya Mukosey</a></p>
+    <p lang="ru"><a href="/projects/">ПРОЕКТЫ</a> / <a href="/awards/">НАГРАДЫ</a> / <a href="/press/">ПРЕССА</a></p>
+    <p lang="en"><a href="/en/projects/">PROJECTS</a> / <a href="/en/awards/">AWARDS</a> / <a href="/en/press/">PRESS</a></p>
+  </nav>
+  <address class="home-contacts">
+    <p><a href="mailto:{{ contacts.email }}"><strong>{{ contacts.email }}</strong></a></p>
+    <p><a href="https://t.me/{{ contacts.telegram }}">tg@{{ contacts.telegram }}</a></p>
+    <p><a href="tel:{{ contacts.phone | replace('-', '') }}">{{ contacts.phone }}</a></p>
+  </address>
+  <div class="fish" tabindex="0" role="img" aria-label="{{ 'home.fish' | t(lang) }}">{% svg "walking-fish" %}</div>
+  <h1 class="tagline">{{ 'home.tagline' | t('ru') }}</h1>
+</main>
+<p class="home-copyright">© {% year %} Илья Мукосей / Ilya Mukosey</p>
+{% endblock %}

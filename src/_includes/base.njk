@@ -1,45 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
+{#- Shared page shell. Pages set: lang, title, altUrl (same page in the other language) and
+    optionally description, current (nav item), bodyClass, ogProject, noindex. -#}
+<!doctype html>
+<html lang="{{ lang }}">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index,follow">
-    <meta name="googlebot" content="index,follow">
-    <title>{{ title }}</title>
-    <link rel="icon" href="/assets/images/favicon.svg">
-    {% if style is defined %}
-        <link rel="stylesheet" type="text/css" href="/styles/{{ style }}">
-    {% endif %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  {%- set metaDescription = description or ('meta.description' | t(lang)) %}
+  <meta name="description" content="{{ metaDescription }}">
+  <meta name="author" content="{{ 'name' | t(lang) }}">
+  <meta name="copyright" content="© {{ site.startYear }} {{ 'name' | t(lang) }}. {{ 'meta.copyright' | t(lang) }}">
+  {%- if noindex %}<meta name="robots" content="noindex">{% else %}
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">{% endif %}
+  {%- if altUrl %}
+  <link rel="alternate" hreflang="{{ lang }}" href="{{ site.url }}{{ page.url }}">
+  <link rel="alternate" hreflang="{{ lang | otherLang }}" href="{{ site.url }}{{ altUrl }}">
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.url if lang == 'ru' else altUrl }}">
+  {%- endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="mukosey">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ metaDescription }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:locale" content="{{ 'ru_RU' if lang == 'ru' else 'en_US' }}">
+  {% ogImage ogProject %}
+  {%- block verification %}{% endblock %}
+  <link rel="icon" href="/assets/svg/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css?v={{ 'css' | version }}">
+  <script>document.documentElement.classList.add('js')</script>
+  {%- if not env.dev %}
+  <!-- Yandex.Metrika counter -->
+  <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym({{ site.metrikaId }},"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+  <!-- /Yandex.Metrika counter -->
+  {%- endif %}
+  {%- block head %}{% endblock %}
 </head>
-<body>
-    <header>
-        {% block header %}
-        {% include 'default-header.njk' %}
-        {% endblock %}
-    </header>
-
-    <main>
-        {% block content %}
-        {{ content | safe }}
-        {% endblock %}
-    </main>
-
-    <footer>
-        {% block footer %}
-            Default footer
-        {% endblock %}
-    </footer>
-
-    {% if script is defined %}
-        {% set js %}
-            {% include "scripts/" + script %}
-        {% endset %}
-        <script>
-            {{ js | jsmin | safe }}
-        </script>
-    {% endif %}
-
+<body class="{{ bodyClass }}">
+  {%- if not env.dev %}<noscript><div><img src="https://mc.yandex.ru/watch/{{ site.metrikaId }}" style="position:absolute;left:-9999px" alt=""></div></noscript>{% endif %}
+  {%- block body %}
+  {% include "header.njk" %}
+  <main id="main" class="main">{% block main %}{% endblock %}</main>
+  {% include "footer.njk" %}
+  {%- endblock %}
+  {%- block scripts %}{% endblock %}
 </body>
-
 </html>

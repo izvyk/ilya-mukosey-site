@@ -1,0 +1,28 @@
+---
+pagination: { data: site.langs, size: 1, alias: lang }
+permalink: "{{ '/bio/' if lang == 'ru' else '/en/bio/' }}"
+bodyClass: bio-page
+current: bio
+eleventyComputed:
+  title: "mukosey: {{ 'name' | t(lang) }}"
+  altUrl: "{{ '/en/bio/' if lang == 'ru' else '/bio/' }}"
+---
+{% extends "base.njk" %}
+{%- set b = bio[lang] %}
+{%- set crumbs = [{ title: 'nav.bio' | t(lang) }] %}
+{% block main %}
+<article class="bio">
+  {%- if bio.photo %}{% assetImage 'bio/' + bio.photo, 'name' | t(lang), [240], '120px', 'bio-photo', false %}{% endif %}
+  <div class="bio-intro">{{ b.intro | md | safe }}</div>
+  {%- for section in b.sections %}
+  <section>
+    <h2>{{ section.title }}</h2>
+    <dl class="bio-rows">
+      {%- for row in section.rows %}
+      <div{% if not row.years %} class="wide"{% endif %}>{% if row.years %}<dt>{{ row.years }}</dt>{% endif %}<dd>{{ row.text | md | safe if not row.years else row.text | mdInline | safe }}</dd></div>
+      {%- endfor %}
+    </dl>
+  </section>
+  {%- endfor %}
+</article>
+{% endblock %}

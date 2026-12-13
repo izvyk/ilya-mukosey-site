@@ -1,0 +1,142 @@
+# Biography page. Row texts are Markdown.
+ru:
+  intro: |-
+    Архитектор, дизайнер, куратор выставочных, конкурсных и медиа проектов, архитектурный публицист, педагог, аналитик
+
+    Член [Союза московских архитекторов (СМА)](https://reestr-uar.ru/?SECTION_ID=50&ELEMENT_ID=6488) c 1999
+
+    Член [НОПРИЗ](https://nrs.nopriz.ru/?s.registrationNumber=%D0%9F-035785) c 2017
+
+    Основатель [mukosey : architecture / design / media](/)
+
+    Куратор специальных проектов, креативный директор выставки [АРХ Москва](http://archmoscow.ru/)
+  sections:
+    - title: "Опыт работы: архитектура"
+      rows:
+        - years: 1994-2001
+          text: "[Резерв](https://www.reserve.ru/), архитектор"
+        - years: 2001-2007
+          text: "[ABD Architects](https://www.abd-architects.ru/), главный архитектор проектов"
+        - years: 2007-2009
+          text: "[Murray O’Laoire Architects (Ирландия)](https://www.archiseek.com/tag/murray-o-laoire-architects/), главный архитектор московского офиса"
+        - years: 2009-2018
+          text: "[ПланАР](http://www.plan-ar.ru), главный архитектор, партнер"
+        - years: с 2019
+          text: "Руководитель [mukosey : architecture / design / media](/)"
+    - title: Выставки / фестивали / конкурсы / медиа
+      rows:
+        - years: "2011"
+          text: "[Фестиваль новой культуры](https://web.archive.org/web/20131127090532/http://newculturefest.ru/2011/ru/projects1/arhitektura.html), куратор архитектурного раздела"
+        - years: 2011, 2012
+          text: Barents Spektakel (Норвегия), [лектор](https://www.pikene.no/visionary-arctic-2011/) , [художник](https://web.archive.org/web/20160417064936/http://2012.barentsspektakel.no/nor/programm/180)
+        - years: с 2012
+          text: куратор российских и международных архитектурных конкурсов
+        - years: с 2014
+          text: "[АРХ Москва](http://archmoscow.ru/), дизайнер экспозиций, куратор специальных проектов"
+        - years: "2018"
+          text: "[АРХ Пароход](http://archplatforma.ru/?act=2&tgid=3262&stchng=2), куратор"
+        - years: 2019-2021
+          text: Креативный директор канала [ARTPLAY.TODAY](https://www.youtube.com/c/ARTPLAYTODAY)
+        - years: 2019-2023
+          text: Куратор выставки [АРХ Москва](http://archmoscow.ru/)
+        - years: с 2023
+          text: Креативный директор выставки [АРХ Москва](http://archmoscow.ru/)
+    - title: Преподавание
+      rows:
+        - years: "2004"
+          text: EASA Lille
+        - years: 2010-2011
+          text: "[Институт Дизайна, архитектуры и медиа «Стрелка»](https://web.archive.org/web/20110518180302/http://www.strelkainstitute.com/education/experts)"
+        - years: 2018-2019
+          text: "[Школа Дизайна ИОН РАНХиГС](https://design.ranepa.ru/)"
+        - years: с 2014
+          text: "[Архитектурная школа МАРШ](https://march.ru/about/tutors/133592/)"
+    - title: Аналитика, публикации, выступления
+      rows:
+        - text: |-
+            Соавтор изданий [Массовое домостроение в России: история, критика, перспективы](/projects/panel-construction-in-russia/), [Книга о полезной и красивой архитектуре. Архитектурная политика как драйвер развития городов](/projects/useful-and-beautiful-architecture/), [Стандарт благоустройства улиц Москвы](https://www.mos.ru/upload/documents/oiv/201608260101.pdf), автор аналитических и методических материалов для [КБ Стрелка](https://strelka-kb.com/)
+
+            [Автор более 50 материалов](https://archi.ru/press/journalist_present.html?id=16193) в печатных и интернет-изданиях «Ведомости», «Эксперт», «Афиша», а также в профессиональных СМИ [Archi.ru](https://archi.ru/press/journalist_present.html?id=16193), [Проект Россия](https://mukosey.livejournal.com/691.html#cutid1), [Проект International](https://mukosey.livejournal.com/691.html#cutid2), [ARTPLAY.TODAY](https://www.youtube.com/c/ARTPLAYTODAY)
+
+            Публичные выступления на тему развития общественных пространств в Москве, Калуге, Воронеже, Томске, Норильске, Новосибирске, Киркенесе (Норвегия)
+    - title: Награды
+      rows:
+        - text: |-
+            Лауреат и финалист более 15 конкурсов в области архитектуры, градостроительства, графического и промышленного дизайна
+
+            Лауреат [Премии Правительства Москвы за лучший проект комплексного благоустройства природных и озелененных территорий](/awards/#dmiblago0) (2016)
+    - title: Образование
+      rows:
+        - years: 1990-1996
+          text: "[Московский архитектурный институт (МАрхИ)](https://marhi.ru/)"
+        - years: "2019"
+          text: "[Московская школа управления Сколково](https://www.skolkovo.ru/)"
+en:
+  intro: |-
+    Architect, designer, curator, architectural publicist, teacher
+
+    [Union of Moscow Architects (UMA)](https://reestr-uar.ru/?SECTION_ID=50&ELEMENT_ID=6488) member since 1999
+
+    [National Design Regisry](https://nrs.nopriz.ru/?s.registrationNumber=%D0%9F-035785) member since 2017
+
+    [mukosey : architecture / design / media](/en/), founder
+
+    [ARCH Moscow](http://archmoscow.ru/), special project curator, creative director
+  sections:
+    - title: "Professional experience: architecture"
+      rows:
+        - years: 1994-2001
+          text: "[Reserve](https://www.reserve.ru/), architect"
+        - years: 2001-2007
+          text: "[ABD Architects](https://www.abd-architects.ru/), senior project architect"
+        - years: 2007-2009
+          text: "[Murray O’Laoire Architects (Ireland)](https://www.archiseek.com/tag/murray-o-laoire-architects/), Moscow office senior architect"
+        - years: 2009-2018
+          text: "[PlanAR](http://www.plan-ar.ru), senior architect, partner"
+        - years: since 2019
+          text: "leader of [mukosey : architecture / design / media](/en/)"
+    - title: Exhibitions / festivals / competitions / media
+      rows:
+        - years: "2011"
+          text: "[New Culture Festival](https://web.archive.org/web/20131127090532/http://newculturefest.ru/2011/ru/projects1/arhitektura.html), curator of architectural section"
+        - years: 2011, 2012
+          text: Barents Spektakel (Norway), [lecturer](https://www.pikene.no/visionary-arctic-2011/) , [artist](https://web.archive.org/web/20160417064936/http://2012.barentsspektakel.no/nor/programm/180)
+        - years: since 2012
+          text: curator  of architectural competitions
+        - years: since 2014
+          text: "[ARCH Moscow](http://archmoscow.ru/), exhibition designer, curator"
+        - years: "2018"
+          text: "[ARCH Parokhod](http://archplatforma.ru/?act=2&tgid=3262&stchng=2) (Arch Steamer), curator"
+        - years: 2019-2022
+          text: "[ARTPLAY.TODAY](https://www.youtube.com/c/ARTPLAYTODAY) channel, creative director"
+    - title: Teaching
+      rows:
+        - years: "2004"
+          text: EASA Lille
+        - years: 2010-2011
+          text: "[STRELKA Institute for Architecture, Design & Media](https://web.archive.org/web/20110511045632/http://www.strelkainstitute.com/en/education/experts)"
+        - years: 2018-2019
+          text: "[RANEPA ISS School of Design](https://design.ranepa.ru/)"
+        - years: since 2014
+          text: "[MARCH School of Architecture](https://march.ru/about/tutors/133592/)"
+    - title: Analitics, publications & public presentations
+      rows:
+        - text: |-
+            [Mass Housing Construction In Russia: History, Criticism, Prospects](/en/projects/panel-construction-in-russia/), [The Book on Useful and Beautiful Architecture. Architectural Policy as a Driver of Urban Development](/en/projects/useful-and-beautiful-architecture/), [The Landscape Codex for the Streets of Moscow](https://www.mos.ru/upload/documents/oiv/201608260101.pdf), analytics and methodology works for [KB Strelka](https://strelka-kb.com/)
+
+            [More than 50 publications](https://archi.ru/press/journalist_present.html?id=16193) in Vedomosti, Expert, Afisha, and professional media [Archi.ru](https://archi.ru/press/journalist_present.html?id=16193), [Project Russia](https://mukosey.livejournal.com/691.html#cutid1), [Project International](https://mukosey.livejournal.com/691.html#cutid2), [ARTPLAY.TODAY](https://www.youtube.com/c/ARTPLAYTODAY)
+
+            Lectures on public space development in Moscow, Kaluga, Voronezh, Tomsk, Norilsk, Novosibirsk, Kirkenes (Norway)
+    - title: Awards
+      rows:
+        - text: |-
+            Laureate and finalist of more than 15 competitions on architecture, master planning, and design
+
+            [Moscow Government Award for the Best Landscape Design of a Natural or Green territory](/en/awards/#dmiblago0) (2016)
+    - title: Education
+      rows:
+        - years: 1990-1996
+          text: "[Moscow Architectural Institute (MARCHI)](https://marhi.ru/)"
+        - years: "2019"
+          text: "[Skolkovo Moscow School of Management](https://www.skolkovo.ru/)"
+photo: mukosey.gif

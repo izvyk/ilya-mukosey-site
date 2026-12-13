@@ -1,0 +1,116 @@
+---
+# Values computed here are escaped once more where they are printed, so they are marked safe.
+pagination: { data: collections.projectPages, size: 1, alias: entry }
+permalink: "{{ entry.url }}"
+bodyClass: project-page
+current: projects
+eleventyComputed:
+  lang: "{{ entry.lang }}"
+  altUrl: "{{ entry.altUrl }}"
+  title: "mukosey: {{ entry.project.data.title[entry.lang] | safe }}"
+  heading: "{{ (entry.project.data.heading[entry.lang] or entry.project.data.title[entry.lang]) | safe }}"
+  description: "{{ entry.project.data.text[entry.lang] | plain | truncate(180) | safe }}"
+---
+{% extends "base.njk" %}
+{%- set project = entry.project %}
+{%- set d = project.data %}
+{%- set p = '' if lang == 'ru' else '/en' %}
+{%- set footerCategories = d.categories %}
+{%- set ogProject = project %}
+{%- set g = d | slidesOf %}
+{%- set crumbs = [
+  { title: 'nav.projects' | t(lang), url: p + '/projects/' },
+  { title: d.title | l(lang) }
+] %}
+{% block main %}
+<div class="project" data-start="{{ g.start }}" data-total="{{ g.total }}">
+  {%- if g.slides.length %}
+  <nav class="project-sections" aria-label="{{ 'project.sections' | t(lang) }}">
+    {%- for section in d.sections %}
+    <a href="#s{{ loop.index }}-1" data-section="{{ loop.index0 }}">{{ section.title | l(lang) }}</a>
+    {%- endfor %}
+    <a href="#info" data-section="info">{{ 'project.info' | t(lang) }}</a>
+  </nav>
+  {%- endif %}
+
+  <div class="viewer">
+    {%- for slide in g.slides %}
+    {%- set caption = slide.item.caption | l(lang) %}
+    <figure class="slide{% if slide.item.embed %} slide-embed{% endif %}" id="{{ slide.id }}" data-section="{{ slide.section }}" data-position="{{ slide.position }}"{% if caption %} data-caption="{{ caption }}"{% endif %}>
+      {%- if slide.item.image %}
+        {% projectImage project, slide.item.image, caption or (d.title | l(lang)), 'slide', slide.id != g.start %}
+      {%- else %}
+        <iframe data-src="{{ slide.item.embed }}" title="{{ caption or (slide.sectionTitle | l(lang)) }}" allowfullscreen allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <noscript><iframe src="{{ slide.item.embed }}" title="{{ caption or (slide.sectionTitle | l(lang)) }}" allowfullscreen loading="lazy"></iframe></noscript>
+        {%- if slide.item.embed | isPdf %}<a class="file-link" href="{{ slide.item.embed }}" target="_blank" rel="noopener">{{ 'project.openFile' | t(lang) }}</a>{% endif %}
+      {%- endif %}
+      <a class="slide-nav prev" href="#{{ slide.prev }}" aria-label="{{ 'project.previous' | t(lang) }}"></a>
+      <a class="slide-nav next" href="#{{ slide.next }}" aria-label="{{ 'project.next' | t(lang) }}"></a>
+      <figcaption>{{ slide.sectionTitle | l(lang) }}{% if caption %} / {{ caption }}{% endif %} <span class="slide-count">{{ slide.position }}/{{ g.total }}</span></figcaption>
+    </figure>
+    {%- endfor %}
+
+    <article class="info" id="info" data-section="info" data-position="{{ g.info.position }}">
+      {%- if d.facts.length %}
+      <dl class="facts">
+        {%- for fact in d.facts %}
+        <div><dt>{{ fact.label | l(lang) }}:</dt> <dd>{{ fact.value | l(lang) | mdInline | safe }}</dd></div>
+        {%- endfor %}
+      </dl>
+      {%- endif %}
+
+      {%- if d.text | l(lang) %}
+      <section>
+        <h2 class="decor">{{ 'project.description' | t(lang) }}</h2>
+        <div class="text">{{ d.text | l(lang) | md | safe }}</div>
+      </section>
+      {%- endif %}
+
+      {%- if d.links.length %}
+      <section>
+        <h2 class="decor">{{ 'project.links' | t(lang) }}</h2>
+        <ul class="link-list">
+          {%- for link in d.links %}<li><a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.title | l(lang) | mdInline | safe }}</a></li>{% endfor %}
+        </ul>
+      </section>
+      {%- endif %}
+
+      {%- set projectAwards = awards | where('project', project.fileSlug) %}
+      {%- if projectAwards.length %}
+      <section>
+        <h2 class="decor">{{ 'project.awards' | t(lang) }}</h2>
+        <ul class="link-list">
+          {%- for award in projectAwards %}<li><a href="{{ award.url if award.url else (p + '/awards/#' + award.id) }}"{% if award.url %} target="_blank" rel="noopener"{% endif %}>{{ award.competition | l(lang) }}, {{ award.award | l(lang) }} ({{ award.year }})</a></li>{% endfor %}
+        </ul>
+      </section>
+      {%- endif %}
+
+      {%- set projectPress = press | where('projects', project.fileSlug) %}
+      {%- if projectPress.length %}
+      <section>
+        <h2 class="decor">{{ 'project.press' | t(lang) }}</h2>
+        <ul class="link-list">
+          {%- for item in projectPress %}<li><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title | l(lang) }}. {{ item.outlet | l(lang) }}, {{ item.year }}</a></li>{% endfor %}
+        </ul>
+      </section>
+      {%- endif %}
+
+      {%- if d.related.length %}
+      <section>
+        <h2 class="decor">{{ 'project.related' | t(lang) }}</h2>
+        <ul class="cards cards-inline" role="list">
+          {%- for other in collections.projects %}{% if other.fileSlug in d.related %}
+          <li class="card"><a href="{{ other.fileSlug | projectUrl(lang) }}">{% if other.data.cover %}{% projectImage other, other.data.cover, '', 'cover' %}{% endif %}<span class="card-title">{{ other.data.title | l(lang) }}</span></a></li>
+          {%- endif %}{% endfor %}
+        </ul>
+      </section>
+      {%- endif %}
+      {%- if g.slides.length %}
+      <a class="slide-nav prev" href="#{{ g.info.prev }}" aria-label="{{ 'project.previous' | t(lang) }}"></a>
+      <a class="slide-nav next" href="#{{ g.info.next }}" aria-label="{{ 'project.next' | t(lang) }}"></a>
+      {%- endif %}
+    </article>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/assets/js/project.js?v={{ 'js' | version }}" defer></script>{% endblock %}

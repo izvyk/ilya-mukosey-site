@@ -1,0 +1,15 @@
+{#- Category bar and copyright line. footerCategories: list of category ids, or 'all'. -#}
+{%- set p = '' if lang == 'ru' else '/en' %}
+<footer class="site-footer">
+  {%- if footerCategories %}
+  <nav class="category-bar" aria-label="{{ 'nav.categories' | t(lang) }}">
+    {%- if footerCategories == 'all' and currentCategory %}<a href="{{ p }}/projects/" class="cat-all">{{ 'nav.allCategories' | t(lang) }}</a> | | {% endif %}
+    {%- for category in collections.usedCategories | pickCategories(footerCategories) %}
+      {%- if not loop.first %} | | {% endif -%}
+      <a href="{{ p }}/projects/{{ category.id }}/" class="cat-{{ category.id }}{% if category.id == currentCategory %} is-current{% endif %}"{% if category.id == currentCategory %} aria-current="page"{% endif %}>{{ category.title | l(lang) }}</a>
+    {%- endfor %}
+  </nav>
+  {%- endif %}
+  <p class="copyright">© {{ site.startYear }}&nbsp;–&nbsp;{% year %} {{ 'name' | t(lang) }} &nbsp;|| <a href="mailto:{{ contacts.email }}">{{ contacts.email }}</a></p>
+  <p class="webdesign">{{ 'footer.webdesign' | t(lang) }} <a href="/">© mukoSIGN</a></p>
+</footer>

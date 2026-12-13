@@ -1,0 +1,641 @@
+// mukosey.com. Follows the legacy design (htdocs/data/css/mukosey-t.css): white page, black
+// Roboto/Arial text, red hover, uppercase navigation, project icons, a fixed header and a
+// category bar along the bottom. Sizes named after legacy classes (L1, R4...) come from that file.
+
+// Layout modes. Media queries cannot use custom properties, hence Sass variables.
+$mobile: 700px; // legacy: max-width 700px
+$short: 480px; // shorter windows scroll instead of fitting the viewer (legacy used 400/500px)
+
+@mixin narrow { @media (width <= $mobile) { @content; } }
+// The project page fits the window as a slide viewer only when there is room for it.
+@mixin viewer { @media (width > $mobile) and (height >= $short) { @content; } }
+@mixin no-viewer { @media (width <= $mobile), (height < $short) { @content; } }
+
+:root {
+  --ink: #000;
+  --accent: red;
+  --muted: grey;
+  --link-quiet: #292f32; // legacy A.PG
+  --placeholder: #ececec; // grey box shown while an image loads
+  --font: roboto, arial, helvetica, sans-serif;
+  --text: 13px; // legacy .Ltxt / .lm / .tm; the base size is 12px
+
+  --edge: 30px; // page margin, legacy L0 / R1
+  --gutter: 115px; // where titles and content start, legacy L1 / L2 / L12
+  --indent: calc(var(--gutter) - var(--edge)); // the same, inside the padded page
+  // Right margin of text columns (press, awards, project text), legacy R4 and its media steps.
+  --content-right: 600px;
+
+  --logo-px: 4px; // one pixel of the 16x15 pixel-art logo
+  --card: 130px; // legacy DIV.proitem
+  --cover: 125px; // legacy IMG.proitem
+  --award-col: 135px; // legacy IMG.Eim
+  --award-cover: 120px;
+  --arrow-w: 19px; // the triangle drawn in legacy +.gif / -.gif (28x86)
+  --arrow-h: 75px;
+  --arrow-inset: 9px;
+
+  --z-arrows: 2;
+  --z-menu: 3; // the section menu sits above the "previous" arrow area
+  --z-frame: 10; // sticky header and footer
+  --z-overlay: 20;
+
+  color-scheme: light;
+}
+
+@media (width <= 1550px) { :root { --content-right: 280px; } }
+@media (width <= 1350px) { :root { --content-right: 60px; } }
+@media (width <= 820px) { :root { --content-right: 30px; } }
+
+@include narrow {
+  :root {
+    --edge: 15px;
+    --gutter: 15px; // --indent becomes 0: content starts at the page margin
+    --text: 12px;
+    --logo-px: 2px;
+    --cover: min(100px, 26vw);
+    --award-col: 90px;
+    --award-cover: 80px;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font: 12px/1.35 var(--font);
+  color: var(--ink);
+  background: #fff;
+  text-decoration-skip-ink: none;
+}
+
+a { color: var(--ink); text-decoration: none; }
+a:hover { color: var(--accent); }
+a:focus-visible, [tabindex]:focus-visible { outline: 1px dotted var(--accent); outline-offset: 2px; }
+
+h1, h2, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+img, svg { display: block; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+// Shared text styles from the legacy site.
+.decor, .site-nav, .lang-switch, .project-sections a, .category-bar, .facts dt, .press .outlet, .bio h2 {
+  text-transform: uppercase;
+}
+
+.decor {
+  font-size: var(--text);
+  font-weight: bold;
+  padding: 8px 0 3px;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Page frame: header, main, footer. Pages fill the window; the footer stays at the bottom.
+
+body:not(.home) {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-frame);
+  display: grid;
+  // The logo column ends where content starts (--gutter), or fits the logo on narrow screens.
+  grid-template-columns: minmax(max-content, var(--indent)) 1fr auto;
+  align-items: start;
+  padding: 20px var(--edge) 12px;
+  background: #fff;
+}
+
+.logo {
+  grid-row: 1 / span 2;
+  width: calc(16 * var(--logo-px));
+  height: calc(15 * var(--logo-px));
+  svg { width: 100%; height: 100%; }
+  // Both states are blocks of the same size, so swapping them on hover moves nothing.
+  > span { display: block; width: 100%; height: 100%; }
+  .logo-hover { display: none; }
+  &:hover, &:focus-visible {
+    .logo-rest { display: none; }
+    .logo-hover { display: block; }
+  }
+}
+
+.heading { min-width: 0; }
+
+.site-nav {
+  strong a { color: var(--accent); }
+}
+
+.page-title {
+  font-size: 14px; // legacy H1
+  font-weight: normal;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.crumbs {
+  margin-top: 4px;
+  a { text-decoration: underline; }
+  a:hover { text-decoration: none; }
+}
+
+.lang-switch {
+  font-size: var(--text);
+  &:hover { color: var(--accent); }
+}
+
+.counter {
+  grid-column: 3;
+  justify-self: end;
+  margin-top: 6px;
+  &:empty { display: none; }
+}
+
+.main {
+  min-width: 0;
+  padding: 0 var(--edge);
+}
+
+.site-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-frame);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 8px var(--edge) 12px;
+  background: #fff;
+
+  a[href^="mailto"], .webdesign a { color: var(--muted); }
+  a:hover { color: var(--accent); }
+}
+
+.category-bar {
+  flex: 1 0 100%;
+  border-top: 1px solid var(--ink);
+  padding-top: 4px;
+  line-height: 16px;
+  text-align: center;
+
+  a {
+    position: relative;
+    display: inline-block;
+  }
+  a:hover, a:focus-visible { color: var(--accent); top: -3px; } // legacy A.LM:hover
+}
+
+@include narrow {
+  .site-header { padding-top: 10px; column-gap: 10px; }
+  .site-nav, .crumbs { font-size: 11px; }
+  .page-title { font-size: 12px; }
+  .site-footer { font-size: 10px; }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Project icons (list, related projects, awards).
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 0;
+  padding: 20px 0 30px;
+}
+
+.cards-inline { justify-content: flex-start; padding: 10px 0 0; }
+
+.card {
+  width: var(--card);
+  font-size: 11px;
+  text-align: center;
+
+  a { display: block; padding-bottom: 5px; }
+  .card-title { display: block; padding: 4px 4px 0; text-decoration: underline; }
+  a:hover .card-title { text-decoration: none; }
+}
+
+// Square icons; on hover, or when their category is hovered, they turn into a circle with a red
+// ring, as the legacy dotC.png overlay did (projects.njk adds the category rules).
+.cover {
+  display: block;
+  width: var(--cover);
+  height: var(--cover);
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--placeholder);
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+@mixin ringed {
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.card a:is(:hover, :focus-visible) .cover { @include ringed; }
+
+// Images draw over a grey box of their size, so a slow server shows the layout at once, and
+// fade in once loaded instead of being drawn piece by piece as the bytes arrive.
+.js img[onload] { opacity: 0; transition: opacity 300ms ease-in; }
+.js img.is-loaded { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .js img[onload] { transition: none; } }
+
+@include narrow {
+  .card { width: 33%; max-width: var(--card); }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Project page: section menu at the bottom left, one slide at a time, arrows at the edges.
+
+.project-page .main { padding: 0; }
+
+.project {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+  height: 100%;
+}
+
+.project-sections {
+  position: relative;
+  z-index: var(--z-menu);
+  grid-column: 1;
+  align-self: end;
+  padding: 0 5px 10px var(--edge);
+
+  a {
+    position: relative;
+    display: block;
+    padding-top: 15px; // legacy A.lm
+    font-size: var(--text);
+    left: 0;
+  }
+  a:hover { left: -10px; } // legacy A.lm:hover
+  a.is-current { color: var(--accent); font-weight: bold; }
+}
+
+.viewer { grid-column: 2; min-width: 0; padding-right: var(--edge); }
+
+.slide {
+  position: relative;
+  margin-bottom: 30px;
+
+  picture { display: block; width: 100%; aspect-ratio: var(--ratio); background: var(--placeholder); }
+  img { width: 100%; height: 100%; }
+  iframe { width: 100%; aspect-ratio: 16 / 10; border: 0; background: var(--placeholder); }
+  figcaption { padding-top: 4px; }
+  .slide-count { color: var(--muted); }
+}
+
+// With JavaScript the caption and counter are shown in the header, as on the legacy site.
+.js .project .slide figcaption { @extend .visually-hidden; }
+// Without JavaScript the <noscript> copy of an embed shows instead of the empty one.
+html:not(.js) iframe[data-src] { display: none; }
+
+.file-link {
+  display: inline-block;
+  margin-top: 4px;
+  text-decoration: underline;
+}
+
+.slide-nav { display: none; }
+
+.info {
+  padding-bottom: 30px;
+  font-size: var(--text);
+
+  section { padding-bottom: 10px; }
+}
+
+.facts {
+  line-height: 18px;
+  > div { display: inline; }
+  > div + div::before { content: "// "; }
+  dt { display: inline; font-weight: bold; }
+  dd { display: inline; margin-right: 0.5em; }
+  a { text-decoration: underline; }
+  a:hover { text-decoration: none; }
+}
+
+.text {
+  p { margin-bottom: 0.15em; }
+  a { text-decoration: underline; }
+  a:hover { text-decoration: none; }
+}
+
+.link-list {
+  padding-left: 15px;
+  font-size: 12px;
+
+  a {
+    color: var(--link-quiet);
+    &::before {
+      content: "";
+      display: inline-block;
+      width: 15px; // legacy linkB.gif
+      height: 9px;
+      background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 9'%3E%3Cpath d='M0 4.5h8.5M4.5.5l4 4-4 4' fill='none' stroke='%23000'/%3E%3C/svg%3E") left center / 15px 9px no-repeat;
+    }
+    &:hover { color: var(--accent); text-decoration: underline; }
+  }
+}
+
+// With JavaScript the project page is a viewer that fits the window.
+@include viewer {
+  .js body.project-page { height: 100vh; height: 100dvh; overflow: hidden; }
+
+  .js .project .viewer { position: relative; padding: 0; }
+
+  .js .project .slide, .js .project .info {
+    display: none;
+    position: absolute;
+    inset: 0 var(--edge) 10px 0;
+    margin: 0;
+  }
+
+  .js .project .slide.is-current { display: block; }
+  .js .project .info.is-current {
+    display: block;
+    overflow: auto;
+    // The text column ends at --content-right; the scrollbar stays at the page edge.
+    padding-right: calc(var(--content-right) - var(--edge));
+  }
+
+  .js .project .slide {
+    // The picture box takes the image proportions inside the slide area, centred vertically and
+    // aligned left as on the legacy site, so its grey placeholder is exactly where the image lands.
+    container-type: size;
+    picture { position: absolute; top: 50%; left: 0; width: min(100cqw, 100cqh * var(--ratio)); height: auto; transform: translateY(-50%); }
+    img { display: block; width: 100%; height: 100%; }
+  }
+
+  // An embed fills the slide; a PDF's "open file" link takes its own line below it.
+  .js .project .slide-embed.is-current {
+    display: flex;
+    flex-direction: column;
+    iframe { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
+  }
+
+  // Arrows: each half of the image area is a link; the triangle sits at the window edge.
+  .js .project .slide-nav {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: var(--z-arrows);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: var(--arrow-w);
+      height: var(--arrow-h);
+      translate: 0 -50%;
+      background: var(--ink);
+    }
+    &:hover::before { background: var(--accent); }
+    &.prev::before { left: var(--arrow-inset); clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+    &.next::before { right: var(--arrow-inset); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  }
+
+  // The halves reach to the window edges: under the section column on the left, over the margin on the right.
+  .js .project .slide > .slide-nav {
+    &.prev { left: calc(-1 * var(--gutter)); right: 50%; }
+    &.next { left: 50%; right: calc(-1 * var(--edge)); }
+  }
+  // An embedded player needs its clicks; only the margins beside it flip slides there.
+  .js .project .slide-embed > .slide-nav {
+    &.prev { right: 100%; }
+    &.next { left: 100%; }
+  }
+
+  // On the text view the arrows are fixed strips at the window edges.
+  .js .project .info > .slide-nav {
+    position: fixed;
+    top: 40%;
+    bottom: auto;
+    height: 20%;
+    width: calc(var(--arrow-w) + 2 * var(--arrow-inset));
+    &.prev { left: 0; }
+    &.next { right: 0; }
+  }
+}
+
+@include no-viewer {
+  .project { grid-template-columns: 1fr; align-content: start; height: auto; }
+  .project-sections {
+    grid-row: 1;
+    align-self: start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    padding: 0 var(--edge) 10px;
+    a { padding-top: 6px; font-size: 11px; }
+    a:hover { left: 0; }
+  }
+  .viewer { grid-column: 1; padding: 0 var(--edge); }
+  .js .project .slide, .js .project .info { display: none; }
+  .js .project .is-current { display: block; }
+  // Tapping the left or right third of an image flips it; embeds keep their taps.
+  .js .project .slide .slide-nav {
+    display: block;
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 35%;
+    &.next { inset: 0 0 0 auto; }
+  }
+  .js .project .slide-embed .slide-nav { display: none; }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Awards
+
+.awards {
+  padding: 10px calc(var(--content-right) - var(--edge)) 30px var(--indent);
+}
+
+.award {
+  display: grid;
+  grid-template-columns: var(--award-col) 1fr;
+  min-height: var(--award-col);
+  font-size: var(--text);
+
+  .award-cover .cover { width: var(--award-cover); height: var(--award-cover); margin: 0; border-radius: 50%; }
+  // As on the legacy page, hovering the icon highlights the project name, not the icon.
+  &:has(.award-cover:hover) .award-project a { color: var(--accent); }
+  // Labels take the width of the longest one ("Competition:"), as the legacy table cells did.
+  dl { display: grid; grid-template-columns: max-content 1fr; column-gap: 0.6em; align-content: start; padding-top: 6px; }
+  dl > div { display: contents; }
+  dd { font-weight: bold; }
+  .award-year dd { grid-column: 2; padding-bottom: 2px; font-weight: normal; }
+  &:target dd a { color: var(--accent); }
+}
+
+// Certificate overlay with the X.gif close mark, placed as on the legacy site: fix T3 R2 B3 L3.
+.diploma {
+  display: none;
+  position: fixed;
+  top: 120px;
+  right: 60px;
+  bottom: 80px;
+  left: 180px;
+  z-index: var(--z-overlay);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+
+  &:target { display: block; }
+  &:hover { color: var(--accent); }
+  picture { width: 100%; height: 100%; }
+  img { width: 100%; height: 100%; object-fit: contain; }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 20px; // legacy X.gif
+    height: 20px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' shape-rendering='crispEdges'%3E%3Cpath d='M2 2l16 16M18 2L2 18' stroke='%23000'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+  }
+}
+
+@include narrow {
+  .award { min-height: 100px; }
+  .award dl { grid-template-columns: 1fr; }
+  .award .award-year dd { grid-column: 1; }
+  // Not in the legacy site, which had no small-screen overlay: the page margin all round.
+  .diploma { inset: 60px var(--edge); }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Press
+
+.press {
+  padding: 0 calc(var(--content-right) - var(--edge)) 30px var(--indent);
+  font-size: var(--text);
+
+  .press-items { padding-top: 5px; line-height: 20px; }
+  .outlet { font-weight: bold; }
+  a { color: var(--link-quiet); }
+  a:hover { color: var(--accent); text-decoration: underline; }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Biography
+
+.bio {
+  position: relative;
+  // Legacy central R2: 60px from the window edge.
+  padding: 0 calc(60px - var(--edge)) 30px var(--indent);
+  font-size: var(--text);
+
+  a { text-decoration: underline; }
+  a:hover { text-decoration: none; }
+  h2 { font-size: var(--text); font-weight: bold; padding: 1em 0 2px; }
+  p { margin: 0; }
+}
+
+.bio-photo {
+  float: right;
+  margin: 0 0 20px 20px;
+  img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; }
+}
+
+.bio-intro p:first-child { font-weight: bold; }
+
+// Years column: legacy <td width=85px>, wider if an entry needs it.
+.bio-rows {
+  display: grid;
+  grid-template-columns: minmax(85px, max-content) 1fr;
+  column-gap: 0.6em;
+  > div { display: contents; }
+  > div.wide dd { grid-column: 1 / -1; }
+}
+
+@include narrow {
+  .bio { padding-right: 0; }
+  .bio-photo img { width: 80px; height: 80px; }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Home: centred wordmark, links, contacts and the walking fish.
+
+body.home {
+  margin: 2%;
+  font-size: 24px; // legacy 150%
+  line-height: 1.2;
+  text-align: center;
+}
+
+.home-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home-main a { font-weight: bold; font-size: 90%; }
+.home-contacts { font-style: normal; margin-top: 1.2em; }
+.home-contacts p:not(:first-child) a { font-weight: normal; font-size: 100%; }
+
+// Pixel art at whole-pixel scales: the wordmark is 86 pixels wide, the fish 41.
+.wordmark {
+  width: calc(86px * 5);
+  max-width: 100%;
+  margin-bottom: 1.2em;
+  svg { width: 100%; height: auto; }
+}
+
+.home-nav p { margin: 0; }
+
+.fish {
+  width: calc(41px * 10);
+  max-width: 100%;
+  margin-top: 0.4em;
+  outline: none;
+  svg { width: 100%; height: auto; }
+}
+// Touch screens have no hover: a tap makes the fish walk.
+.fish:focus .walking-fish .wf-ground, .fish:focus .walking-fish .wf-back { animation: wf-lead .6s infinite; }
+.fish:focus .walking-fish .wf-front { animation: wf-trail .6s infinite; }
+
+.tagline { font-size: 90%; font-weight: normal; }
+
+.home-copyright {
+  position: fixed;
+  right: 5px;
+  bottom: 5px;
+  font-size: 10px;
+}
+
+@media (width <= 165mm) { // legacy breakpoint of the home page
+  body.home { font-size: 18px; }
+  .home-copyright { position: static; margin-top: 2em; text-align: right; }
+}
+
+// ---------------------------------------------------------------------------------------------
+
+.not-found-text {
+  padding: 40px 0 0 var(--indent);
+  font-size: var(--text);
+  line-height: 1.6;
+  a { text-decoration: underline; }
+  .fish { width: calc(41px * 5); margin-top: 30px; }
+}
+
+// Long menu labels break at the soft hyphen kept from the legacy data ("Визуали-зации").
+.project-sections a { hyphens: manual; }

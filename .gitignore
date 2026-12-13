@@ -1,15 +1,13 @@
-# dependencies installed by npm
-node_modules
-
-# build artefacts
-public
-
-# secrets and errors
+node_modules/
+public/
+.cache/
 .env
-.log
-
-# macOS related files
+*.log
 .DS_Store
+.vscode/
+.claude/
+.direnv/
 
-# VScode files
-.vscode
+# Legacy PDFs and mini-sites (716 MB) stay on the server at their old /data/images/ URLs and
+# are not versioned; scripts/migrate-legacy.mjs recreates this folder from ../htdocs.
+src/legacy/

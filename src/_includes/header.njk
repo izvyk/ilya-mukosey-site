@@ -1,0 +1,30 @@
+{#- Logo, the "Ilya Mukosey : Projects / Awards / Press" line, breadcrumbs and language switch.
+    The project page adds its full title and, filled in by project.js, the slide caption and counter. -#}
+{%- set p = '' if lang == 'ru' else '/en' %}
+{%- set isProject = bodyClass == 'project-page' %}
+<header class="site-header">
+  <a class="logo" href="/" title="{{ 'nav.home' | t(lang) }}" aria-label="{{ 'nav.home' | t(lang) }}">
+    <span class="logo-rest">{% svg "logo-mark" %}</span><span class="logo-hover">{% svg "logo-mark-hover" %}</span>
+  </a>
+  <div class="heading">
+    <nav class="site-nav" aria-label="{{ 'name' | t(lang) }}">
+      {%- macro navItem(key, url) -%}
+        {%- set label = ('name' if key == 'bio' else 'nav.' + key) | t(lang) %}
+        {%- set link %}<a href="{{ p }}{{ url }}"{% if current == key %} aria-current="page"{% endif %}>{{ label }}</a>{% endset %}
+        {%- if current == key %}<strong>{{ link | safe }}</strong>{% else %}{{ link | safe }}{% endif -%}
+      {%- endmacro %}
+      {{ navItem('bio', '/bio/') }} : {{ navItem('projects', '/projects/') }} / {{ navItem('awards', '/awards/') }} / {{ navItem('press', '/press/') }}
+    </nav>
+    {%- if heading %}<h1 class="page-title">{{ heading }}</h1>
+    {%- else %}<h1 class="visually-hidden">{{ title }}</h1>{% endif %}
+    <p class="crumbs">
+      <a href="{{ p }}/" class="host">mukosey.com</a>
+      {%- for crumb in crumbs %} / {% if crumb.url %}<a href="{{ crumb.url }}">{{ crumb.title }}</a>{% else %}<span>{{ crumb.title }}</span>{% endif %}{% endfor %}
+      {%- if isProject %}<span class="crumb-caption" data-caption-target></span>{% endif %}
+    </p>
+  </div>
+  {%- if altUrl %}
+  <a class="lang-switch" href="{{ altUrl }}" hreflang="{{ lang | otherLang }}" lang="{{ lang | otherLang }}" title="{{ 'nav.langSwitchLabel' | t(lang) }}">{{ 'nav.langSwitch' | t(lang) }}</a>
+  {%- endif %}
+  {%- if isProject %}<span class="counter" data-counter-target aria-live="polite"></span>{% endif %}
+</header>

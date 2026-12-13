@@ -1,0 +1,41 @@
+# Project categories. Order matters: old links address them by index (port.html?type=N).
+- id: buildings
+  title:
+    ru: Здания
+    en: Buildings
+- id: territories
+  title:
+    ru: Территории
+    en: Territories
+- id: transport
+  title:
+    ru: Транспорт
+    en: Transport
+- id: interiors
+  title:
+    ru: Интерьеры
+    en: Interiors
+- id: residential-interiors
+  title:
+    ru: Жилые интерьеры
+    en: Residential Interiors
+- id: small-objects
+  title:
+    ru: Малые формы
+    en: Small Objects
+- id: exhibitions
+  title:
+    ru: Выставки, фестивали
+    en: Exhibitions & Festivals
+- id: concepts
+  title:
+    ru: Идеи
+    en: Concepts
+- id: media
+  title:
+    ru: Медиа
+    en: Media
+- id: education-culture
+  title:
+    ru: Образование и культура
+    en: Education&Culture

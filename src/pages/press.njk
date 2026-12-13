@@ -1,0 +1,25 @@
+---
+pagination: { data: site.langs, size: 1, alias: lang }
+permalink: "{{ '/press/' if lang == 'ru' else '/en/press/' }}"
+bodyClass: press-page
+current: press
+eleventyComputed:
+  title: "mukosey: {{ 'nav.press' | t(lang) }}"
+  altUrl: "{{ '/en/press/' if lang == 'ru' else '/press/' }}"
+---
+{% extends "base.njk" %}
+{%- set crumbs = [{ title: 'nav.press' | t(lang) }] %}
+{% block main %}
+<div class="press">
+  {%- for group in press | byYear %}
+  <section>
+    <h2 class="decor">{{ group.year }}</h2>
+    <p class="press-items">
+      {%- for item in group.items %}
+      {%- if not loop.first %} // {% endif %}<span class="press-item"><b class="outlet">{{ item.outlet | l(lang) }}:</b>&nbsp;<a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title | l(lang) }}</a></span>
+      {%- endfor %}
+    </p>
+  </section>
+  {%- endfor %}
+</div>
+{% endblock %}

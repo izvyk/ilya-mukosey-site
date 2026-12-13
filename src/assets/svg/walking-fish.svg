@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 15" shape-rendering="crispEdges" class="walking-fish" aria-hidden="true">
+<style>
+@keyframes wf-lead{0%,33.32%{transform:none}33.33%,100%{transform:translateX(1px)}}
+@keyframes wf-trail{0%,66.65%{transform:none}66.66%,100%{transform:translateX(1px)}}
+.walking-fish:hover .wf-ground,.walking-fish:hover .wf-back,.walk .wf-ground,.walk .wf-back{animation:wf-lead .6s infinite}
+.walking-fish:hover .wf-front,.walk .wf-front{animation:wf-trail .6s infinite}
+@media (prefers-reduced-motion:reduce){.walking-fish *{animation:none!important}}
+</style>
+<path d="M18 2h6v1h-6zM18 3h1v1h-1zM23 3h1v1h-1zM9 4h2v1h-2zM12 4h18v1h-18zM9 5h4v1h-4zM29 5h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM27 6h1v1h-1zM29 6h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM29 7h1v1h-1zM9 8h4v1h-4zM26 8h1v1h-1zM29 8h1v1h-1zM9 9h2v1h-2zM12 9h18v1h-18z"/>
+<path class="wf-front" d="M14 10h1v1h1v1h-2zM21 10h1v1h1v1h-2z"/>
+<path class="wf-back" d="M17 10h1v1h1v1h-2zM24 10h1v1h1v1h-2z"/>
+<g class="wf-ground"><path id="wf-tile" d="M-7 13h2v1h-2zM-3 13h1v1h-1zM-5 14h2v1h-2zM-2 14h2v1h-2z"/><use href="#wf-tile" x="7"/><use href="#wf-tile" x="14"/><use href="#wf-tile" x="21"/><use href="#wf-tile" x="28"/><use href="#wf-tile" x="35"/><use href="#wf-tile" x="42"/></g>
+</svg>
