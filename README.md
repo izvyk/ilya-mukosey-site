@@ -33,3 +33,9 @@ A project page shows one slide at a time; the address of a slide is `#s<section>
 Old addresses keep working: `/data/<old-id>.html?lang=en` and `port.html`, `awards.html`, `press.html`, `mukosey.html` are redirect pages, and legacy PDFs and embedded mini-sites in `src/legacy/` are served at their old URLs under `/data/images/`.
 
 Pixel graphics in `src/assets/svg/` were redrawn from the legacy GIFs on a clean grid: the corner logo and its hover state, the wordmark, and the walking fish (it walks on hover or tap).
+
+## Deployment
+
+Cloudflare Workers Builds deploys every push to `master` (build command `npm test`, deploy command `npx wrangler deploy`) to the test address `ilya.mukosey.de`, which Cloudflare Access limits to the family. `wrangler.jsonc` serves `public/` as static assets on that domain only; `src/static/_headers` sets caching and protects `/admin/`. Legacy documents (`src/legacy/`) are not in Git, so the test deployment does not have the old PDFs.
+
+The public server behind mukosey.com is not deployed to yet.

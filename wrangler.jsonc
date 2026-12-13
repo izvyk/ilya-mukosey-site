@@ -1,0 +1,15 @@
+{
+  "name": "ilya-mukosey-site",
+  "compatibility_date": "2026-11-01",
+  // Static site only: Eleventy builds into public/, no Worker script.
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Test deployment: served only on the custom domain, which Cloudflare Access protects.
+  "observability": { "enabled": true },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "ilya.mukosey.de", "custom_domain": true }]
+}
